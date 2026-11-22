@@ -61,9 +61,11 @@ reporting error bounds against certified references where available (\cref{sec:m
 The mathematical tools build on the companion paper \citep{AhmedCosChaos}: closed-form cosine Gram matrices of
 fractional Brownian motion and a two-sided weighted cosine inequality. Here they yield a two-sided bound on every
 eigenvalue of the fractional Brownian bridge covariance operator (\cref{thm:eig}), which provides the remainder estimate
-the certificate needs. We call the resulting certified computation \CosCert{}, for cosine-coordinate certificate; its
-reproducible code accompanies the paper. The classical case $H=\frac12$ \citep{AP97} validates the engine to
-\pthree{g0-min-digits}--\pthree{g0-max-digits} significant digits.
+the certificate needs. This certified spectral-truncation approach complements the analytically continued fractional
+Wiener--Hermite expansion of \citet{AHMED2026111045}, which derives closed-form truncation tails and deterministic
+expected-shortfall and value-at-risk bounds for rough fractional models ($0<H<\frac12$). We call the resulting certified
+computation \CosCert{}, for cosine-coordinate certificate; its reproducible code accompanies the paper. The classical
+case $H=\frac12$ \citep{AP97} validates the engine to \pthree{g0-min-digits}--\pthree{g0-max-digits} significant digits.
 
 \paragraph{Organisation} \Cref{sec:setting} fixes the statistics, their normalisations and their common coordinates.
 \Cref{sec:cv} gives the critical values and response surface, \cref{sec:finite} the finite-sample rejection rates and

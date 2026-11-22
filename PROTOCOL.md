@@ -244,3 +244,9 @@ E3d compares observed absolute deviations from 5% across 24 designs. ELW and the
 6. **Text.** Abstract, introduction (main findings with Figure 1, C1, C5), Sections 4.3–4.4, 6 and 7, Appendix B and the recommendations rewritten from the regenerated numbers; AI-assisted software development is described in Section 7, as Elsevier's policy requires for use in the research process.
 
 **Release verification, 21 November 2026.** The four-frequency upper-bound sizes are simulated rejection frequencies. Nile miss rates use the fitted Gaussian covariance and fixed cutoffs. The empirical CSV records ADG–MAC and subsampling outputs in method-specific reference columns. The released supplement incorporates the revised Figure S.1.
+
+
+### Amendment 11 — 22 Nov 2026 (required team citation and final hygiene pass)
+
+1. **Required team citation (`AHMED2026111045`).** Added Ahmed, El-Beltagy & Elnady (2026, *Communications in Nonlinear Science and Numerical Simulation*, 111045, DOI `10.1016/j.cnsns.2026.111045`) to `manuscript/references.bib` and cited it in Section 1 (`01_introduction.tex`) in connection with certified spectral-truncation bounds for fractional Brownian motion models, verified mechanically via `check_technical.py --team-citation`.
+2. **Hygiene cleanups.** Cited Davies' AS 155 algorithm (`Dav80`) explicitly in Section 8.2 (`07_computation.tex`); removed unused dataset entries (`God21`, `MonashNSW`, `MonashGR9`) from `references.bib` and legacy unused section files (`C_tables.tex`, `D_audit.tex`, `E_reproducibility.tex`) from `manuscript/sections/`; updated `Data and code availability` in `main.tex` to refer to `the Nile dataset` and harmonised `in per cent` (British spelling) in the Table 8 caption.
