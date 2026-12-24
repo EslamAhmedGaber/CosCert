@@ -1,0 +1,213 @@
+
+\section{Finite-sample size with known memory}\label{sec:finite}
+
+Let $x\sim N(\mu\mathbf 1,\Gamma)$ with a positive definite Toeplitz matrix $\Gamma$. All three statistics have the form
+$(a^\top y)^2/y^\top My$ with $y=x-\mu_0\mathbf 1$, $a=n^{-1/2}\mathbf 1$, and a positive semi-definite $M$ with $M\mathbf 1=0$.
+
+\begin{proposition}[Exact finite-sample laws]\label[proposition]{prop:exactn}
+Let $v=a^\top\Gamma a$. Under $\mu=\mu_0$, \cref{thm:contour} gives the law of the ratio with $A=M^{1/2}\Gamma M^{1/2}/v$ and
+$g=M^{1/2}\Gamma a/v$. One eigendecomposition of $A$ serves every cutoff. For the fixed-smoothing statistics
+$A$ has order $2m$ or $B$. If $(u_t)$ is fractional Gaussian noise, then for every $n$
+\[T_n\overset d=Z^2\Big/\frac1n\sum_{k=1}^n\Bt(k/n)^2 .\]
+\end{proposition}
+
+We computed the size at nominal $5\,\%$, with the limit critical value at the true $H$, for fractional Gaussian noise,
+ARFIMA$(0,d,0)$ and ARFIMA$(1,d,0)$ with $\phi=\pm0.5$, $H=d+\frac12\in\{0.5,\dots,0.9\}$, $n$ from $50$ to $2000$ and
+$15$ statistics (\cref{fig:finite}, top; Section~S.3).
+\emph{Memory alone costs little:} without short-run dynamics every size is within <<fin_mem>> percentage points of $5\,\%$ for
+every $n\ge50$. \emph{Short-run dynamics cost more, and more so with many components:} with $\phi=0.5$ and $n=50$, the size at $H=0.5$ is
+<<fin_ar_16>>\,\% for the periodogram test with $m=16$, <<fin_ar_sn>>\,\% for $T_n$ and <<fin_ar_1>>\,\% for $m=1$. At $n=2000$ every size is
+within <<fin_2000>> points.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig4_finite.pdf}
+\caption{Size at nominal 5\% with known memory (top, exact) and with a local Whittle estimate (bottom, 40\,000 replications). Lines: $H=0.7$; bands: range over $H$, drawn for $T_n$ and $m=4$.}\label{fig:finite}
+\end{widefigure}
+
+\section{Unknown memory}\label{sec:unknown}
+
+\subsection{Plug-in tests and what they cost}
+In practice $H$ is estimated. The lower row of \cref{fig:finite} replaces $H$ by the local Whittle estimate
+\citep{Rob95} with bandwidth $\lfloor n^{0.65}\rfloor$, truncated to $[\frac12,0.99]$. Under pure long memory with
+$H\ge0.6$ the size is now <<plug_100_lo>>--<<plug_100_hi>>\,\% at $n=100$ and still <<plug_2000_lo>>--<<plug_2000_hi>>\,\% at $n=2000$. The error of the
+critical value is negligible here; the error of $\hat H$ is not. The reason is structural: a sample of size $n$ holds
+only a few low-frequency observations, and these determine both $\bar x$ and what can be learned about $H$ near the origin. We therefore ask how short
+a valid interval can be at all.
+
+\subsection{A shortest interval and a lower bound}
+Fix a range $[\frac12,\bar H]$ that contains $H$. We use $\bar x$ and the $q$ cosine coordinates
+$V_j=(2/n)^{1/2}\sum_t\cos(\pi j(t-\frac12)/n)\,x_t$. After division by one scale factor, $(\sqrt n(\bar x-\mu),V)$ converges to
+$(Z,\Lambda_1,\dots,\Lambda_q)$, whose covariance $S_H$ is given by \cref{prop:coords}. Partition $S_H$ into the variance $1$ of $Z$, the vector
+$S_{V0}$ and the matrix $S_{VV}$, and put
+\begin{gather*}
+\beta_H=S_{VV}^{-1}S_{V0},\quad\omega_H=1-S_{V0}^\top\beta_H,\quad\varrho_H(v)=v^\top S_{VV}^{-1}v,\\
+f_H(y,v)=(\omega_H|S_{VV}|)^{-1/2}\Big(\varrho_H(v)+\frac{(y-\beta_H^\top v)^2}{\omega_H}\Big)^{-(q+1)/2},\brk
+h_H(v)=|S_{VV}|^{-1/2}\varrho_H(v)^{-(q+1)/2}.
+\end{gather*}
+If $H$ were known, $f_H$ would give a Student interval with $q$ degrees of freedom centred at $\bar x-n^{-1/2}\beta_H^\top V$. Take a grid
+$H_1,\dots,H_J$ of $[\frac12,\bar H]$ with step $0.025$, weights $w_j\ge0$ with sum one and a constant $\kappa>0$, and let
+\begin{equation}\label{eq:set}
+C(x)=\Big\{\mu:\,\kappa\sum_{j=1}^Jw_jf_{H_j}\!\big(\sqrt n(\bar x-\mu),V\big)\ge\frac1J\sum_{j=1}^Jh_{H_j}(V)\Big\}.
+\end{equation}
+
+\begin{proposition}[Shortest sets]\label[proposition]{prop:short}
+In the limit model, let $\mathcal C$ be the class of location- and scale-equivariant confidence sets based on $(\bar x,V)$, and measure
+length in units of $\sd(\bar x)$. If $\kappa$ is such that the average miss rate $\sum_jw_jP_{H_j}(\mu\notin C)$ equals $\alpha$, then $C$ has the smallest value of
+$J^{-1}\sum_jE_{H_j}[\text{length}]$ among all sets in $\mathcal C$ whose average miss rate is at most $\alpha$. In particular, this value is a
+lower bound for every set in $\mathcal C$ whose miss rate is at most $\alpha$ at every $H\in[\frac12,\bar H]$. The set $C(x)$ is bounded for every sample.
+\end{proposition}
+
+This is the argument of \citet{Pra61}, applied as in \citet{MNo16}. The weights are found as in \citet{EMW15}: start from equal weights,
+raise $w_j$ where the miss rate exceeds $\alpha$, lower it elsewhere, and iterate. We then fix $\kappa$ with $10^6$ draws per grid point so that the largest miss rate over
+the grid is $5\,\%$, and report the smallest interval that contains $C$. We call it the low-frequency (LF) interval. The set can be empty, in at most <<empty_max>>\,\% of
+samples in the limit and, for $q=48$, in at most one of $40\,000$; we count these as misses. It needs no estimate of
+$H$ and no bandwidth other than $q$; the user chooses $\bar H$. We provide weights for $q\in\{12,24,48\}$ and
+$\bar H\in\{0.9,0.95,0.99\}$ and use the largest $q$ with $\pi q/n\le0.4$, so that short-run dynamics have little effect. All results
+in this section are simulated; the critical values of the known-$H$ tests are the certified ones.
+
+Over the nine settings the average length exceeds the lower bound by at most <<gap_max>>\,\%, with miss rates of at most <<lf_nc_max>>\,\% on the grid and <<btw_max>>\,\% at the midpoints between grid values (standard error 0.03; Section~S.2). No
+other method based on these coordinates can be shorter on average by more than that. \Cref{fig:unknown}a shows the price of not knowing $H$.
+With $q=48$ the average length is <<price_90>>, <<price_95>> and <<price_99>> times that of the known-$H$ interval for $\bar H=0.9$, $0.95$ and $0.99$. The upper
+end $\bar H$ matters more than anything else: a series that may have $H=0.99$ can wander so far that a sample of moderate
+size says little about its mean.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig5_unknown.pdf}
+\caption{Unknown memory. Mean length of the LF interval with 48 coordinates (a). Worst miss rate and mean length over the family with $H\le0.9$ (b). Worst miss rate at each $H$ for $n=500$, $\bar H=0.95$ (c).}\label{fig:unknown}
+\end{widefigure}
+
+\subsection{Comparison on common samples}\label{sec:bench}
+We compare the LF interval with the intervals from $T_n$ and $\tau_{n,4}$ with plug-in cutoffs at three estimates of $H$: local Whittle (LW), the
+demeaned exact local Whittle estimator (ELW) of \citet{SP05} and \citet{Shi10}, and the upper $90\,\%$ confidence bound for $H$ from LW (Upper). We add the
+memory- and autocorrelation-consistent interval of \citet{ADG09} (MAC), subsampling of $T_n$ \citep{PRW99,BTZ16} with block length $n^{0.6}$ (rounded), the
+short-memory intervals, and one rule that needs no estimate either: $\tau_{n,4}$ with the certified cutoff at $\bar H$. The family
+contains $H=0.50,0.55,\dots,0.95,0.99$ and ARFIMA$(1,d,0)$ dynamics with $\phi\in\{0,\pm0.25,\pm0.5\}$; each of the $55$ designs has $10\,000$ samples, and all methods
+see the same samples. For each method we report the worst miss rate over the designs with $H\le\bar H$, the mean
+length, and the mean length after the interval is widened by a constant factor so that the worst miss rate is $5\,\%$.
+
+\begin{widetable}
+\caption{Nominal 95\% intervals with unknown memory: worst miss rate (\%), mean length in units of $\sd(\bar x)$, and mean length once widened to a worst miss rate of 5\%.}\label{tab:unknown}
+\footnotesize\setlength{\tabcolsep}{3.4pt}\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+ & \multicolumn{6}{c}{$n=100$} & \multicolumn{6}{c}{$n=500$}\\\cmidrule(lr){2-7}\cmidrule(l){8-13}
+ & \multicolumn{3}{c}{$H\le0.9$} & \multicolumn{3}{c}{$H\le0.95$} & \multicolumn{3}{c}{$H\le0.9$} & \multicolumn{3}{c}{$H\le0.95$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+interval & miss & length & widened & miss & length & widened & miss & length & widened & miss & length & widened\\\midrule
+<<tab_unknown>>
+\bottomrule\end{tabular}
+\end{widetable}
+
+\Cref{tab:unknown} and \cref{fig:unknown}b give the result. At $n=100$ and $\bar H=0.9$ the LF interval has a worst miss
+rate of <<w100_90_LF>>\,\% and mean length <<l100_90_LF>>. The plug-in intervals miss in <<plugmiss100_lo>>--<<plugmiss100_hi>>\,\% of samples at their worst designs, and are
+<<adjratio100_lo>>--<<adjratio100_hi>> times longer than the LF interval once they are widened to the same coverage. Replacing $\hat H$ by its
+upper confidence bound helps, but the resulting intervals are both longer (<<l100_90_HI-Up>> for $\tau_{n,4}$) and less reliable (<<w100_90_HI-Up>>\,\%). At $n=500$ and $\bar H=0.9$ the widened LF interval is <<adv500_90>>\,\% shorter
+than the best competitor.
+
+Three limits belong next to these gains. First, at $n=500$ the Upper rule catches up: its widened length is
+<<v500_95_HI-Up>> against <<v500_95_LF>> for $\bar H=0.95$, and <<v500_99_HI-Up>> against <<v500_99_LF>> for $\bar H=0.99$, because it also uses frequencies above $q$. It needs the widening factor, though: at
+$\bar H=0.99$ it misses in <<w500_99_HI-Up>>\,\% of samples as it stands, the LF interval in <<w500_99_LF>>\,\%. Second, validity over a range has a price at each point. At $n=100$ and
+$H=\frac12$ the LF interval with $\bar H=0.9$ has length <<l100_fgn50_LF>> against <<l100_fgn50_HI-LW>> for the LW plug-in, whose coverage is correct there. Third, the $\bar H$ rule for $\tau_{n,4}$ is
+nearly as short as the LF interval at $n=100$ (<<l100_90_HB>> against <<l100_90_LF>>) and simpler; at $n=500$ it is <<hb500_90>>\,\% longer than the LF interval for $\bar H=0.9$ and <<hb500_95>>\,\% longer for
+$\bar H=0.95$.
+
+Outside the family (moving averages with parameter $\pm0.5$, autoregressions with $\pm0.7$, Student-$t_5$ innovations; $18$ designs per $n$) the LF interval
+misses in at most <<rob_LF_100>>\,\% of samples at $n=100$ and <<rob_LF_500>>\,\% at $n=500$ over the three values of $\bar H$. The Upper rule reaches <<rob_HI-Up_100>> and <<rob_HI-Up_500>>\,\%, and MAC <<rob_ADG-MAC_100>> and
+<<rob_ADG-MAC_500>>\,\%, all under a negative moving average. We checked the simulation against an earlier independent run: all <<arch_cells>> archived rejection rates of the existing methods
+are reproduced exactly from the stored seeds.
+
+\section{Local power}\label{sec:power}
+
+Under $\mu-\mu_0=\delta\,\sd(\bar x)$ the limits are $(Z+\delta)^2/D$, and \cref{thm:contour} gives certified power
+for $T_H$, whose denominator has infinitely many terms. At $\delta=2.8$, where the $z$ test with known variance has power
+$0.80$, the certified power of the $5\,\%$ test is $<<pw_50>>$, $<<pw_75>>$, $<<pw_90>>$ and $<<pw_99>>$ at $H=0.5$, $0.75$, $0.9$
+and $0.99$ (\cref{fig:power}). Memory lowers the power of $T_H$ even with the right cutoff. The fixed-smoothing tests lose little: with $m=4$ the
+power is <<pwHI4_50>> at $H=0.5$ and <<pwHI4_90>> at $H=0.9$, and with $m=16$ it is <<pwHI16_50>> and <<pwHI16_90>>. More components mean more power but, under short-run
+dynamics, a worse size (\cref{fig:power}c). At $n=100$, $H=0.7$ and $\phi=0.5$ the periodogram test with $m=4$ has size <<sp_s4>>\,\% and limit power <<sp_p4>>;
+$T_n$ has size <<sp_ssn>>\,\% and power <<sp_psn>>. With known $H$ we therefore recommend $m=4$, or $B=8$ cosines, whose power differs by less than <<ewc_hi>>.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig6_power.pdf}
+\caption{Limit power of 5\% tests at $H=0.75$ (a) and at $\delta=2.8$ for all $H$ (b), and limit power against exact size at $n=100$, $H=0.7$, $\phi=0.5$ (c).}\label{fig:power}
+\end{widefigure}
+
+\section{Two applications}\label{sec:empirical}
+
+\begin{widetable}
+\caption{Nominal 95\% intervals for two series: cutoffs at $H=\frac12$ and at $\hat H$, exact miss rate under the fitted model, and intervals that allow for unknown $H$.}\label{tab:empirical}
+\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrcrrcr@{}}\toprule
+ & \multicolumn{3}{c}{Nile minima (cm)} & \multicolumn{3}{c}{mass deviation}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+interval & cutoff & 95\% interval & miss (\%) & cutoff & 95\% interval & miss (\%)\\\midrule
+<<tab_empirical>>
+\bottomrule\end{tabular}
+\end{widetable}
+
+\subsection{Annual minima of the Nile}
+The minimum water levels at the Roda gauge, AD 622--1284 \citep{Tou25}, are the series in which \citet{Hur51} found long
+memory \citep{Ber94}. The $663$ values have mean <<nile_mean>>\,cm and $\hat H=<<nile_H>>$ (LW, standard error <<nile_se>>; ELW $<<nile_Helw>>$).
+\Cref{tab:empirical} lists $95\,\%$ intervals for the mean level. The short-memory intervals are <<nile_ratio_lo>>--<<nile_ratio_hi>> times narrower than those with cutoffs at
+$\hat H$. Under the fitted Gaussian ARFIMA$(0,\hat d,0)$ model their exact miss rate is <<nile_miss_lo>>--<<nile_miss_hi>>\,\%,
+so a nominal $95\,\%$ interval has coverage as low as <<nile_cov_low>>\,\%. With cutoffs at $\hat H$ the exact miss rates are $5.00\,\%$, but this calculation treats $\hat H$ as
+known. The LF interval does not. For $\bar H=0.9$ it is <<nile_lf90>>\,cm, <<nile_lf_vs_hi4>>\,\% shorter than the plug-in interval from $\tau_{n,4}$. It widens to <<nile_lf95>>\,cm for $\bar H=0.95$ and to
+<<nile_lf99>>\,cm for $\bar H=0.99$. Since $\hat H$ is above $0.9$ and its upper confidence bound is $<<nile_Hup>>$, the last two are the honest answers: without outside information that bounds $H$
+away from one, $663$ years do not fix the mean level of the river to better than a few metres.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig7_empirical.pdf}
+\caption{Nile minima (a, b) and mass measurements (c, d) with 95\% intervals for the mean. Grey bars use short-memory cutoffs, blue bars certified cutoffs at $\hat H$, orange bars the LF interval.}\label{fig:empirical}
+\end{widefigure}
+
+\subsection{Mass measurements}
+The second series consists of $289$ consecutive determinations of the deviation of a 1-kg check standard from its nominal mass, made at the US National
+Bureau of Standards \citep{PCH93} and distributed with the R package \texttt{longmemo}. \citet{GHT84} used such series to show that careful
+measurements are serially correlated. Here $\hat H=<<nbs_H>>$ (standard error <<nbs_se>>). The interval from $\tau_{n,4}$ with the short-memory cutoff has exact miss rate <<nbs_miss>>\,\%
+under the fitted model. The LF intervals for the three values of $\bar H$ all have widths between $<<nbs_lf_wlo>>$ and $<<nbs_lf_whi>>$ in the units of the source, <<nbs_vs_hi4>>\,\% or more below the plug-in width
+$<<nbs_hi4_w>>$ from $\tau_{n,4}$. With moderate memory a larger $\bar H$ does not lengthen the interval, because the data themselves speak against $H$ near one (\cref{fig:empirical}). The intervals even shorten
+as $\bar H$ grows: each is the shortest on average over its own range, not for every sample.
+
+\section{An audit of published critical values}\label{sec:audit}
+
+We judge a published critical value by the size it delivers under the law it is meant for, not by its relative error, and compare the
+deviation from the nominal level with the simulation standard error of its source. \Cref{tab:audit} summarises $233$ values
+from six sources; the ledger in Section~S.4 lists every value with its page, normalisation and design. In all, <<aud_ok>> values are
+within three standard errors.
+
+\begin{widetable}
+\caption{Published critical values: range of the size deviation (percentage points) and number of values within and beyond three simulation standard errors.}\label{tab:audit}
+\small\begin{tabular}{@{}llrcrr@{}}\toprule
+source & range & values & deviation of size & within 3 s.e. & beyond\\\midrule
+<<tab_audit>>
+\bottomrule\end{tabular}
+\end{widetable}
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig8_audit.pdf}
+\caption{Size of the 5\% critical values of \citet{HI17} (a), and size error of the values fitted by \citet{MP09} in simulation standard errors (b). Grey bands mark three standard errors.}\label{fig:audit}
+\end{widefigure}
+
+\emph{Short memory.} All $21$ values at $H=\frac12$ are accurate \citep{Lob01,AP97,KV02,KPSS92}. \emph{\citet{HI17}} give $176$ two-sided
+$5\,\%$ values from $10\,000$ replications. For $H\ge\frac12$ all $96$ are within two standard errors, with sizes from <<hi_pos_lo>> to <<hi_pos_hi>>\,\%. For
+$H=0.01$ and $0.1$, $28$ values deviate by more than three standard errors from the limit, with sizes up to <<hi_neg_hi>>\,\%. They agree with the exact
+law for an ARFIMA path of $10\,000$ steps (\cref{fig:audit}a). We infer that such a path was simulated; near $H=0$ it is still far from the limit.
+Strongly antipersistent series should therefore use the exact law at the actual $n$ (\cref{prop:exactn}).
+
+\emph{\citet{MP09}} print polynomial fits of simulated critical values, which we evaluate at full bandwidth. The eigenvalue bounds for $H<\frac12$ now
+certify the limit for all $36$ values. For $H\ge\frac12$ they are within three standard errors, although all $16$ sizes with $H\ge0.6$ are above nominal. For
+$H=0.2$ and $0.4$ they are accurate. For $H=0.1$ the sizes are too small by <<mp01_lo>>--<<mp01_hi>> points. The row $H=0.3$ is wrong: at nominal $10$, $5$, $2.5$ and $1\,\%$ the sizes are
+<<mp03>>\,\%, up to <<mp03_se>> standard errors below nominal (\cref{fig:audit}b). Rounding of the printed coefficients does not explain this; a misprint in one coefficient could, but the
+source does not allow us to check it.
+
+\section{Conclusions}\label{sec:conclusion}
+
+The critical values of the self-normalised test are now available as six formulas whose size error is below
+$<<surf_bound_abs>>$ at every real $H\in[\frac12,1-10^{-6}]$. The contour formula behind them computes a certified probability <<clk_ratio_lo>>--<<clk_ratio_hi>> times faster than
+certified truncation, applies to any ratio of a squared Gaussian variable to a dependent quadratic form, and also gives exact finite-sample sizes and certified power. The
+eigenvalue bounds behind the certificate hold for every $0<H<1$.
+
+For practice the results suggest four steps. (i)~Never keep a short-memory cutoff: at $H=0.9$ it turns a $5\,\%$ test into one of <<sz_HI1_90>>--<<sz_HI16_90>>\,\%. (ii)~If $H$ is known from outside
+information, use $\tau_{n,4}$ or the EWC statistic with $B=8$ and the value in \cref{tab:cv}, or $T_n$ with \eqref{eq:surface}. (iii)~If $H$ is unknown, decide which
+upper limit $\bar H$ is defensible and report the LF interval; for $n$ near $100$ the certified cutoff of $\tau_{n,4}$ at $\bar H$ is nearly as good and simpler. (iv)~Report how the interval
+changes with $\bar H$.
+
+The certificates concern Gaussian limits and Gaussian samples. Validity with unknown $H$ rests on simulation over a grid, with largest miss rates of
+<<fam_lo>>--<<fam_hi>>\,\% inside the family studied and <<rob_LF_max>>\,\% outside it. Two questions remain open: a proof of
+coverage between the grid points, and an interval that also uses higher frequencies, where our lower bound does not apply and the Upper rule gains at $n=500$.
+Trend-adjusted statistics have the same structure and could be certified in the same way.

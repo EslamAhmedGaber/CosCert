@@ -1,0 +1,190 @@
+\begin{abstract}
+Six explicit formulas provably keep the limiting size of the self-normalised (Bartlett) test of the mean within $<<surf_bound_abs>>$ of
+nominal at every real Hurst index $H$ between $1/2$ and $1-10^{-6}$. Two results make
+this possible: two-sided bounds for every eigenvalue of the fractional Brownian bridge, valid for all
+$0<H<1$, and a contour formula that turns the law of a Gaussian ratio into one rapidly convergent integral with an explicit
+error bound. A certified probability takes <<clk_new_ms_lo>>--<<clk_new_ms_hi>>\,ms, <<clk_ratio_lo>>--<<clk_ratio_hi>> times less than
+certified truncation of the cosine expansion. At $H=0.9$ the short-memory cutoff rejects a true null
+hypothesis in <<sz_SN_90>>\,\% of samples at nominal $5\,\%$. When $H$ is unknown, plug-in intervals miss the mean in up to
+<<plugmiss100_hi>>\,\% of samples of size $100$ with $H\le0.9$. We construct a near-optimal $95\,\%$ interval with worst
+simulated miss rate <<w100_90_LF>>\,\% there and average length within <<gap_max>>\,\% of a lower bound for all intervals based on the same low-frequency
+data. This length is <<price_90>> times that with known $H$ for $H\le0.9$, and <<price_99>> times
+for $H\le0.99$. Of $233$ published critical values, <<aud_ok>> are accurate within three simulation standard errors. For the annual Nile minima, nominal $95\,\%$ short-memory intervals have
+coverage as low as <<nile_cov_low>>\,\% under the fitted model.
+\end{abstract}
+
+\begin{keyword}
+long memory \sep self-normalisation \sep fixed-$b$ asymptotics \sep fractional Brownian bridge \sep certified computation
+\sep confidence intervals \sep quadratic forms
+\MSC[2020] 62M10 \sep 60G22 \sep 62E15 \sep 65G30
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+
+The mean of a stationary series is the simplest parameter to test, and long memory makes the test fail. When the partial
+sums grow like $n^H$ with a Hurst index $H>\frac12$, the usual $t$ statistic diverges, and even robust statistics that
+stay bounded need a critical value that depends on $H$ \citep{Ber94,BFGK13}. Three families of robust statistics are in
+use: the self-normalised statistic of \citet{Lob01} and \citet{Sha10,Sha15}, which equals the Bartlett-kernel statistic
+at full bandwidth \citep{KVB00,KV02,KV05,MP12}; the fixed-$m$ periodogram statistic of \citet{HI17}; and the
+equal-weighted cosine (EWC) statistic \citep{Mul14,Sun14,LLSW18}.
+
+Their critical values under long memory are known only from simulation \citep{MP09,MP12,MP13,HI17}, at a few values of
+$H$ and with errors that a user cannot check. At $H=\frac12$ the self-normalised law has a closed form
+\citep{AP97,AP02}; for other $H$ it is a ratio with an infinite-dimensional denominator whose two parts are dependent.
+Three questions are therefore open. How accurate can a critical value be made, and can the accuracy be proved for every
+$H$ rather than at grid points? What do the resulting tests do in finite samples? And how much is lost because $H$ is
+unknown?
+
+We answer them with a method that we call \CosCert{}, for cosine-coordinate certificate. Much is
+at stake: the $5\,\%$ critical value of the self-normalised statistic is $<<q95_50>>$ at $H=\frac12$, $<<q95_90>>$ at
+$H=0.9$ and $<<q95_99>>$ at $H=0.99$. Keeping the short-memory value gives a limiting size of <<sz_SN_90>>\,\% at
+$H=0.9$; across the statistics studied here it is between <<sz_HI1_90>> and <<sz_HI16_90>>\,\%.
+
+\paragraph{Contributions}
+\begin{enumerate}
+\item[(C1)] \emph{Critical values proved at every memory level.} Six explicit functions of $H$ keep the limiting size of
+the self-normalised test within $<<surf_bound_abs>>$ of nominal at every real $H\in[\frac12,1-10^{-6}]$
+(\cref{thm:uniform}, \cref{tab:surface}). Tables certified in ball arithmetic cover $0.05\le H\le0.999$ for this test and
+$0.01\le H\le0.99$ for the fixed-$m$ and EWC tests.
+\item[(C2)] \emph{Eigenvalue bounds for every $0<H<1$.} Every eigenvalue of the fractional Brownian bridge lies between
+$1$ and $1/(1-\cos\pi H)$ times an explicit power law (\cref{thm:eig}). The bounds follow from a quadratic-form
+inequality for the cosine Gram matrix, in which these constants cannot be improved. They extend the certificate to
+antipersistent series.
+\item[(C3)] \emph{A contour formula for Gaussian ratios.} The tail probability of $Z^2/D$, with $D$ any quadratic form
+dependent on $Z$, is one integral that decays fast and is computed by the midpoint rule with a proved exponential error
+bound (\cref{thm:contour}). Certified probabilities take <<clk_new_ms_lo>>--<<clk_new_ms_hi>>\,ms, <<clk_ratio_lo>>--<<clk_ratio_hi>> times
+less than certified truncation, with enclosures at least <<clk_tight_lo>> times narrower. The same formula gives exact finite-sample sizes and certified local power.
+\item[(C4)] \emph{The price of unknown memory.} For $H$ in a range $[\frac12,\bar H]$ we construct a $95\,\%$ interval
+that needs no estimate of $H$, together with a lower bound on the average length of every interval based on the same
+coordinates (\cref{sec:unknown}). The two agree within <<gap_max>>\,\%. At $n=100$ and
+$\bar H=0.9$ its worst miss rate is <<w100_90_LF>>\,\%, against <<plugmiss100_lo>>--<<plugmiss100_hi>>\,\% for the plug-in intervals, which are
+<<adjratio100_lo>>--<<adjratio100_hi>> times longer once they are widened to the same coverage.
+\item[(C5)] \emph{An audit and two applications.} We convert $233$ published critical values into the sizes they
+deliver (\cref{sec:audit}), and we give intervals for the mean of the Nile minima and of a series of mass measurements
+(\cref{sec:empirical}).
+\end{enumerate}
+
+Two tools, the closed cosine Gram matrix and the quadratic-form inequality \eqref{eq:two}, are shared with our companion
+manuscript on stochastic differential equations \citep{AhmedCosChaos}, where they are proved by the same method; we include the
+proofs so that this paper can be checked on its own. The eigenvalue bounds for the bridge and all statistical results are not in
+the companion. Our spectral truncation complements the
+analytically continued Wiener--Hermite expansion of \citet{AHMED2026111045}, which bounds truncation tails and risk
+measures for rough fractional models with $0<H<\frac12$.
+
+\paragraph{Related work} Exact asymptotics of the eigenvalues of fractional covariance operators are due to
+\citet{CK18}, and for bridges to \citet{CKM20}; ours are bounds that hold for every index. Quadratic-form inequalities that compare the spectral and
+restricted fractional Laplacians are proved in \citet{MN14} and \citet{Naz22}. Inversion integrals for
+quadratic forms go back to \citet{Imh61} and \citet{Dav73,Dav80}; \citet{Rice80} integrates along a steepest-descent path,
+and \citet{Craig91} obtains smooth finite integrals for Gaussian probabilities. The exponential convergence of the trapezoidal rule that we use is reviewed by \citet{TW14}.
+Tests that keep their size over a range of nuisance parameters are constructed by \citet{Mul14} and \citet{EMW15}, and
+low-frequency inference by \citet{MW08,MW16,MW18}. Our interval applies this programme to the Hurst index, in the form of
+the shortest confidence sets of \citet{Pra61} and \citet{MNo16}. Block sampling of the self-normalised mean \citep{BTZ16}
+also avoids an estimate of $H$, with asymptotic validity; it is one of the competitors in \cref{sec:bench}.
+
+\paragraph{Organisation} \Cref{sec:setting,sec:eig,sec:contour} give the common coordinates, the eigenvalue bounds and the
+contour formula, \cref{sec:cv,sec:finite} critical values and finite-sample sizes, and \cref{sec:unknown,sec:power} unknown $H$
+and power. \Cref{sec:empirical,sec:audit} treat the data and the audit. Proofs are in \cref{app:proofs,app:uniform}. The
+Supplementary Material contains full tables, an independent certificate by truncation and the audit ledger.
+
+\section{Statistics and common Gaussian coordinates}\label{sec:setting}
+
+\subsection{Model and statistics}
+We observe $x_t=\mu+u_t$, $t=1,\dots,n$, where $(u_t)$ is stationary with mean zero and
+$\sigma^{-1}n^{-H}\sum_{t\le\lfloor nr\rfloor}u_t\Rightarrow B_H(r)$ on $[0,1]$ for some $0<H<1$ and $\sigma>0$. Here $B_H$
+is fractional Brownian motion \citep{MvN68}, the Gaussian process with stationary increments and covariance
+$R(s,t)=\frac12(s^{2H}+t^{2H}-|t-s|^{2H})$. We write $Z=B_H(1)$, so $\Var Z=1$, and $\Bt(r)=B_H(r)-rB_H(1)$ for the
+bridge. Long memory means $\frac12<H<1$, antipersistence $0<H<\frac12$. In the notation of \citet{HI17} $H=\delta+\frac12$, and in
+that of \citet{MP12} $H=(\beta+1)/2$.
+
+Let $\bar x$ be the sample mean and $\hat S_k=\sum_{t\le k}(x_t-\bar x)$. The statistics for $\mu=\mu_0$ are
+\begin{gather}
+T_n=\frac{n(\bar x-\mu_0)^2}{n^{-2}\sum_{k=1}^n\hat S_k^2},\label{eq:Tn}\\
+\tau_{n,m}=\frac{\sqrt n(\bar x-\mu_0)}{\hat\sigma_m},\brkn
+\hat\sigma_m^2=\frac1{mn}\sum_{j=1}^m\Big|\sum_{t=1}^nx_te^{2\pi\mathrm ijt/n}\Big|^2,\label{eq:tauHI}\\
+t_{n,B}=\frac{\sqrt n(\bar x-\mu_0)}{\hat\omega_B},\brkn
+\hat\omega_B^2=\frac2{Bn}\sum_{j=1}^B\Big(\sum_{t=1}^n\cos\frac{\pi j(t-\frac12)}n\,x_t\Big)^2.\label{eq:tEWC}
+\end{gather}
+Under the null hypothesis and the conditions of the papers cited above,
+\begin{equation}\label{eq:limits}
+\begin{gathered}
+T_n\Rightarrow T_H=\frac{Z^2}{\int_0^1\Bt(r)^2\dd r},\brk
+t_{n,B}\Rightarrow t_{H,B}=\frac Z{\big(B^{-1}\sum_{j\le B}\Lambda_j^2\big)^{1/2}},\\
+\tau_{n,m}\Rightarrow\tau_{H,m}=\frac Z{\big((2m)^{-1}\sum_{j\le m}(\Lambda_{2j}^2+\Sigma_{2j}^2)\big)^{1/2}},
+\end{gathered}
+\end{equation}
+with the Wiener integrals $\Lambda_k=\sqrt2\int_0^1\cos(k\pi r)\dd B_H(r)$ and $\Sigma_k=\sqrt2\int_0^1\sin(k\pi r)\dd B_H(r)$.
+At $H=\frac12$, $\tau_{H,m}$ and $t_{H,B}$ have Student's law with $2m$ and $B$ degrees of freedom. A two-sided test rejects when $T_n>q_{1-\alpha}(H)$, the
+quantile of $T_H$, or when $|\tau_{n,m}|$ or $|t_{n,B}|$ exceeds the upper $\alpha/2$ point of its limit. Published
+versions of the first statistic differ by constant factors; the conversions are in Table~S.1 of the Supplementary Material.
+
+The \emph{limit size} of a test is its rejection probability under the limit law, the \emph{finite-sample size} the one
+under a specified Gaussian model at sample size $n$. We call a number \emph{certified} when every step of its computation
+is enclosed in ball arithmetic with outward rounding \citep{Joh17}, \emph{exact} when it comes from an exact
+finite-dimensional law evaluated in floating point, and \emph{simulated} otherwise.
+
+\subsection{Cosine coordinates}
+\begin{proposition}[Cosine coordinates]\label[proposition]{prop:coords}
+Let $0<H<1$, $\lambda_k=k\pi$, $b=2H-1$ and $p_k+\mathrm ir_k={}_1F_1(b;b+1;\mathrm i\lambda_k)$.
+\begin{enumerate}
+\item[(a)] $\int_0^1\Bt(r)\sqrt2\sin(\lambda_kr)\dd r=\Lambda_k/\lambda_k$ for $k\ge1$, hence
+$\int_0^1\Bt(r)^2\dd r=\sum_{k\ge1}\Lambda_k^2/\lambda_k^2$ almost surely and in $L^1$.
+\item[(b)] $\Cov(\Lambda_k,\Lambda_l)=G_{kl}$ and $\Cov(Z,\Lambda_l)=G_{0l}$ with $G_{kl}=0$ when $k+l$ is odd and otherwise
+\begin{gather*}
+G_{0l}=-\frac{2\sqrt2Hr_l}{\lambda_l},\qquad G_{kk}=2H\Big(p_k-\frac{(1-b)r_k}{\lambda_k}\Big),\\
+G_{kl}=4H\,\frac{\lambda_lr_l-\lambda_kr_k}{\lambda_k^2-\lambda_l^2}\quad(k\ne l).
+\end{gather*}
+\item[(c)] $\Cov(\Sigma_k,\Sigma_l)=0$ when $k+l$ is odd; otherwise
+$\Cov(\Sigma_k,\Sigma_k)=2H\big(p_k+(1+b)r_k/\lambda_k\big)$ and
+$\Cov(\Sigma_k,\Sigma_l)=4H(\lambda_kr_l-\lambda_lr_k)/(\lambda_k^2-\lambda_l^2)$ for $k\ne l$. Moreover
+$\Cov(\Sigma_k,\Lambda_l)=0$ when $k+l$ is even, and $\Cov(\Sigma_k,Z)=0$ when $k$ is even.
+\end{enumerate}
+\end{proposition}
+
+All three limits are therefore functions of one Gaussian sequence with explicit covariances. The denominator of $T_H$ is
+an EWC denominator with infinitely many terms and weights $\lambda_k^{-2}$. The parity rules follow from time reversal and
+split every computation into an even and an odd block; only the even block is correlated with $Z$.
+
+\section{Eigenvalues of the fractional Brownian bridge}\label{sec:eig}
+
+The infinite denominator of $T_H$ must be controlled uniformly. Put $\kappa_H=1/(1-\cos\pi H)$ and
+$c_H=\Gamma(2H+1)\sin(\pi H)$, and for a real sequence $a=(a_k)_{k\ge1}$ with finitely many nonzero terms let
+\begin{gather*}\mathcal Q_H(a)=\Var\Big(\sum_ka_k\Lambda_k\Big)=\sum_{k,l\ge1}a_ka_lG_{kl},\brk
+\mathcal N_H(a)=c_H\sum_{k\ge1}\lambda_k^{1-2H}a_k^2 .\end{gather*}
+
+\begin{proposition}[Integral representation]\label[proposition]{prop:rep}
+Let $0<H<1$. For $k,l\ge1$ with $k+l$ even,
+\begin{equation}\label{eq:rep}
+\begin{aligned}
+G_{kl}&=c_H\lambda_k^{1-2H}\mathbf 1_{\{k=l\}}\brq
+-\frac{4H(2H-1)}{\Gamma(2-2H)}\int_0^\infty\frac{s^{3-2H}\big(1-(-1)^ke^{-s}\big)}{(s^2+\lambda_k^2)(s^2+\lambda_l^2)}\dd s .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+The matrix is thus a diagonal matrix plus a Gram matrix with one sign, negative for $H>\frac12$ and positive for
+$H<\frac12$. One of the two bounds below follows at once, the other from a Schur test.
+
+\begin{theorem}[Two-sided bounds with optimal constants]\label{thm:eig}
+Let $0<H<1$. For every $a$,
+\begin{equation}\label{eq:two}
+\min(1,\kappa_H)\,\mathcal N_H(a)\le\mathcal Q_H(a)\le\max(1,\kappa_H)\,\mathcal N_H(a),
+\end{equation}
+and neither constant can be improved. The eigenvalues $\ell_1\ge\ell_2\ge\cdots$ of the covariance operator of $\Bt$ on
+$L^2(0,1)$ satisfy
+\begin{equation}\label{eq:eig}
+\min(1,\kappa_H)\le\frac{\ell_k}{c_H(k\pi)^{-1-2H}}\le\max(1,\kappa_H),\qquad k\ge1 .
+\end{equation}
+\end{theorem}
+
+For $\frac12\le H<1$ the constants are $\kappa_H\in(\frac12,1]$ and $1$; for $0<H<\frac12$ they are $1$ and $\kappa_H>1$.
+At $H=\frac12$ both sides agree and $\ell_k=(k\pi)^{-2}$. The optimality concerns \eqref{eq:two}. The computed eigenvalue
+ratios approach $1$ as $k$ grows but stay away from $\kappa_H$: at $H=0.9$ the smallest is $<<eig_min90>>$, against $\kappa_H=<<kap90>>$. \Cref{fig:eig} compares the theorem with computed values. In
+panel~(b) the extreme ratios over $2000$ cosines reach the constant $1$ and approach $\kappa_H$ slowly, as the
+logarithmic test sequence in the proof predicts.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig1_eigenvalues.pdf}
+\caption{Bridge eigenvalues relative to $c_H(k\pi)^{-1-2H}$ (a), and extreme values of the quadratic form ratio in \cref{thm:eig} (b).}\label{fig:eig}
+\end{widefigure}

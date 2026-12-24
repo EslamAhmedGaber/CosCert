@@ -1,0 +1,238 @@
+
+\FloatBarrier
+\section*{CRediT authorship contribution statement}
+\textbf{Eslam Ahmed:} Writing -- original draft, Visualization, Software, Methodology, Data curation, Conceptualization.
+\textbf{Mohamed A. El-Beltagy:} Supervision, Conceptualization, Methodology, Validation, Data curation, Writing -- review \& editing.
+\textbf{Ahmed Etman:} Writing -- review \& editing, Validation, Software, Formal analysis, Data curation.
+\textbf{Sroor M. Elnady:} Writing -- review \& editing, Validation, Software, Formal analysis, Data curation.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+The authors acknowledge support from the Science, Technology \& Innovation Funding Authority (STDF), Egypt, under the Basic Sciences Grant (Project ID 50925). The funder had no role in the study design, analysis and interpretation, manuscript preparation or decision to submit the work for publication.
+
+\section*{Data and code availability}
+The code, both data sets and all numerical results are available at \url{https://github.com/EslamAhmedGaber/CosCert} and in the supplementary archive
+\texttt{CosCert\_\allowbreak Code\_\allowbreak and\_\allowbreak Data.zip}. Section~S.6 of the Supplementary Material explains how each number, figure and table is rebuilt.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+The authors used ChatGPT and Claude to improve the readability of the manuscript. They reviewed and edited the text and take full responsibility for the published work.
+
+\appendix
+\crefalias{section}{appendix}
+\section{Proofs}\label{app:proofs}
+
+For $f\in C^1[0,1]$ the Wiener integral is
+\begin{equation}\label{eq:ibp}
+\int_0^1f\dd B_H=f(1)B_H(1)-\int_0^1f'(r)B_H(r)\dd r ,
+\end{equation}
+which agrees with the $L^2$ extension of the integral of step functions for every $0<H<1$ \citep{PT00}. For
+$\frac12<H<1$ and $f,g\in L^2(0,1)$, $\E[\int f\dd B_H\int g\dd B_H]=Hb\int_0^1\!\int_0^1f(u)g(v)|u-v|^{b-1}\dd u\dd v$
+\citep{PT00}, and $p_k+\mathrm ir_k=b\int_0^1x^{b-1}e^{\mathrm i\lambda_kx}\dd x$.
+
+\subsection{Proof of \texorpdfstring{\cref{prop:coords}}{Proposition 1}}
+\emph{(a)} Put $e_k(r)=\sqrt2\sin(\lambda_kr)$ and $E_k(r)=-\sqrt2\cos(\lambda_kr)/\lambda_k$, so that $E_k'=e_k$. The path
+$\Bt=B_H-rZ$ is continuous and vanishes at $0$ and $1$. By \eqref{eq:ibp}, and because $\int_0^1\cos(\lambda_kr)\dd r=0$,
+$\int_0^1\Bt e_k\dd r=-\int_0^1E_k\dd\Bt=\Lambda_k/\lambda_k$. Since $(e_k)$ is an orthonormal basis of $L^2(0,1)$, Parseval's identity gives the series
+for every path. Its partial sums increase, so it also converges in $L^1$.
+
+\emph{Parity.} The process $B'(r)=B_H(1)-B_H(1-r)$ is again a fractional Brownian motion, and $\int f\dd B'=\int f(1-u)\dd B_H(u)$. Since
+$\cos(\lambda_k(1-u))=(-1)^k\cos(\lambda_ku)$ and $\sin(\lambda_k(1-u))=(-1)^{k+1}\sin(\lambda_ku)$, the law of $(Z,(\Lambda_k),(\Sigma_k))$ is invariant under
+$(Z,\Lambda_k,\Sigma_k)\mapsto(Z,(-1)^k\Lambda_k,(-1)^{k+1}\Sigma_k)$. All covariances that change sign vanish.
+
+\emph{(b), (c) for $\frac12<H<1$.} Let $k+l$ be even. For $\sigma=u+v$ and $w=u-v$ the unit square becomes $|w|\le\sigma\le2-|w|$, with
+$\dd u\dd v=\frac12\dd\sigma\dd w$. Let $I_\mp=\iint\cos(\lambda_ku\mp\lambda_lv)|u-v|^{b-1}\dd u\dd v$. Integration in $\sigma$ gives, for $k\ne l$,
+\begin{equation*}
+I_-=\frac2b\,\frac{r_l-r_k}{\lambda_k-\lambda_l},\qquad I_+=-\frac2b\,\frac{r_k+r_l}{\lambda_k+\lambda_l},
+\end{equation*}
+and for $k=l$, $I_-=2\int_0^1x^{b-1}(1-x)\cos(\lambda_kx)\dd x=\frac2b(p_k+br_k/\lambda_k)$ and $I_+=-\frac{2r_k}{b\lambda_k}$, where we used
+$\int_0^1x^b\cos(\lambda_kx)\dd x=-r_k/\lambda_k$. The product formulas for cosines and sines give $\Cov(\Lambda_k,\Lambda_l)=Hb(I_-+I_+)$ and
+$\Cov(\Sigma_k,\Sigma_l)=Hb(I_--I_+)$. For $k=l$ these are $2H(p_k+br_k/\lambda_k\mp r_k/\lambda_k)$. For $k\ne l$ the
+common denominator $\lambda_k^2-\lambda_l^2$ turns the first into
+$2H\{(r_l-r_k)(\lambda_k+\lambda_l)-(r_k+r_l)(\lambda_k-\lambda_l)\}/(\lambda_k^2-\lambda_l^2)=4H(\lambda_lr_l-\lambda_kr_k)/(\lambda_k^2-\lambda_l^2)$, and the
+second into $4H(\lambda_kr_l-\lambda_lr_k)/(\lambda_k^2-\lambda_l^2)$. Finally $\int_0^1|u-v|^{b-1}\dd u=\{v^b+(1-v)^b\}/b$, and for even $l$ both terms have the same cosine integral
+$-r_l/\lambda_l$, so $G_{0l}=\sqrt2H\cdot2(-r_l/\lambda_l)$.
+
+\emph{(b), (c) for all $0<H<1$.} By \eqref{eq:ibp}, every covariance is a finite combination of $R(1,1)$, of integrals $\int_0^1f(r)R(1,r)\dd r$ and of
+$\iint f(r)g(s)R(r,s)\dd r\dd s$ with trigonometric $f$, $g$. For complex $H$ with $0<\operatorname{Re}H<1$ the function $H\mapsto R(r,s)$ is holomorphic and
+$|R(r,s)|\le\frac32$, so the covariances are holomorphic in the strip by dominated convergence and Morera's theorem. The series
+${}_1F_1(b;b+1;z)=1+\sum_{n\ge1}\frac b{b+n}\frac{z^n}{n!}$ is holomorphic in $b$ for $\operatorname{Re}b>-1$, so the right-hand sides are holomorphic there too. Both sides
+agree on $(\frac12,1)$, hence on $(0,1)$ by the identity theorem. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:rep}}{Proposition 2}}
+Write $\epsilon=(-1)^k$. We first show, for $-1<b<1$,
+\begin{equation}\label{eq:pr}
+\begin{aligned}
+p_k&=\Gamma(b+1)\cos\tfrac{\pi b}2\,\lambda_k^{-b}-\frac{b\,\epsilon}{\Gamma(1-b)}\int_0^\infty\frac{s^{1-b}e^{-s}}{\lambda_k^2+s^2}\dd s,\\
+r_k&=\frac{b\lambda_k}{\Gamma(1-b)}\int_0^\infty\frac{s^{-b}(1-\epsilon e^{-s})}{\lambda_k^2+s^2}\dd s .
+\end{aligned}
+\end{equation}
+Let $0<b<1$. We rotate the contour of $b\int_0^1x^{b-1}e^{\mathrm i\lambda_kx}\dd x$ to the rays $x=\mathrm iy$ and $x=1+\mathrm iy$, $y\ge0$. The first contributes
+$\Gamma(b+1)e^{\mathrm i\pi b/2}\lambda_k^{-b}$ and the second
+$-\mathrm ib\,\epsilon\int_0^\infty(1+\mathrm iy)^{b-1}e^{-\lambda_ky}\dd y$. Insert
+$(1+\mathrm iy)^{b-1}=\Gamma(1-b)^{-1}\int_0^\infty s^{-b}e^{-s(1+\mathrm iy)}\dd s$, integrate in $y$ and separate real and imaginary parts. This gives $p_k$. For $r_k$ use also
+$\Gamma(b+1)\sin\frac{\pi b}2\,\lambda_k^{-b}=\frac{b\lambda_k}{\Gamma(1-b)}\int_0^\infty\frac{s^{-b}}{\lambda_k^2+s^2}\dd s$. The integrals in \eqref{eq:pr} converge and are analytic for
+$-1<b<1$, so \eqref{eq:pr} holds there by the identity theorem.
+
+Let $k\ne l$ with $k+l$ even. Then
+\begin{align*}
+\lambda_lr_l-\lambda_kr_k&=\frac{b(\lambda_l^2-\lambda_k^2)}{\Gamma(1-b)}\onetwo{}{\\&\quad\times}\int_0^\infty\frac{s^{2-b}(1-\epsilon e^{-s})}{(s^2+\lambda_k^2)(s^2+\lambda_l^2)}\dd s,
+\end{align*}
+which is \eqref{eq:rep} because $2-b=3-2H$. For $k=l$, write $(1-b)s^{-b}=\frac{\dd}{\dd s}s^{1-b}$ in $(1-b)r_k/\lambda_k$ and integrate by parts. The term with $e^{-s}$ cancels the integral in
+$p_k$, and what remains is
+\begin{align*}
+p_k-\frac{(1-b)r_k}{\lambda_k}&=\Gamma(b+1)\cos\tfrac{\pi b}2\,\lambda_k^{-b}\brq-\frac{2b}{\Gamma(1-b)}\int_0^\infty\frac{s^{2-b}(1-\epsilon e^{-s})}{(s^2+\lambda_k^2)^2}\dd s .
+\end{align*}
+Multiply by $2H$ and note that $2H\Gamma(2H)\cos(\pi H-\frac\pi2)=c_H$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:eig}}{Theorem 3}}
+For $H=\frac12$, $G=I$. Let $b\ne0$ and put $S_{\mathrm e}(s)=\sum_{k\text{ even}}a_k/(s^2+\lambda_k^2)$, $S_{\mathrm o}(s)=\sum_{k\text{ odd}}a_k/(s^2+\lambda_k^2)$. By \cref{prop:rep},
+\begin{equation}\label{eq:QN}
+\begin{aligned}
+\mathcal Q_H-\mathcal N_H&=-\frac{4Hb}{\Gamma(1-b)}\int_0^\infty s^{3-2H}\brq\times\big\{(1-e^{-s})S_{\mathrm e}^2+(1+e^{-s})S_{\mathrm o}^2\big\}\dd s .
+\end{aligned}
+\end{equation}
+Hence $\mathcal Q_H\le\mathcal N_H$ for $H>\frac12$ and $\mathcal Q_H\ge\mathcal N_H$ for $H<\frac12$.
+
+\emph{The other side.} We claim that for each parity class
+\begin{equation}\label{eq:schur}
+\begin{aligned}
+(1\mp e^{-s})\sum_k\frac{\lambda_k^{H-1}}{s^2+\lambda_k^2}&\le\frac1{2\pi}\int_0^\infty\frac{x^{H-1}}{s^2+x^2}\dd x\brq=\frac{s^{H-2}}{4\sin(\pi H/2)},
+\end{aligned}
+\end{equation}
+with the upper sign for even and the lower for odd $k$. For even $k$ the $\lambda_k$ are the positive multiples of $2\pi$, and the sum is at most the integral because the summand decreases. For
+odd $k$ let $T(s)=\tanh(s/2)$, so that $\sum_{k\text{ odd}}(\lambda_k^2+s^2)^{-1}=T(s)/(4s)$. Write $\lambda^{H-1}$ as a multiple of
+$\int_0^\infty v^H(\lambda^2+v^2)^{-1}\dd v$ with a positive factor. By partial fractions the odd sum in \eqref{eq:schur} becomes an integral over $v$ with positive weight of
+\[\frac1{4sv(s+v)}\cdot\frac{sT(v)-vT(s)}{s-v},\]
+and the integral in \eqref{eq:schur} is the same expression with $T$ replaced by one. Since $T$ increases,
+$\frac{sT(v)-vT(s)}{s-v}=T(s)-s\frac{T(s)-T(v)}{s-v}\le T(s)$, and $(1+e^{-s})T(s)=1-e^{-s}\le1$. This proves \eqref{eq:schur}.
+
+By the Cauchy--Schwarz inequality,
+$S_{\mathrm e}^2\le\sum_{k\text{ even}}\frac{a_k^2\lambda_k^{1-H}}{s^2+\lambda_k^2}\cdot\sum_{k\text{ even}}\frac{\lambda_k^{H-1}}{s^2+\lambda_k^2}$, and likewise for $S_{\mathrm o}$. With \eqref{eq:schur} and
+$\int_0^\infty\frac{s^{1-H}}{s^2+\lambda^2}\dd s=\frac{\pi\lambda^{-H}}{2\sin(\pi H/2)}$,
+\begin{align*}
+|\mathcal Q_H-\mathcal N_H|&\le\frac{4H|b|}{\Gamma(1-b)}\cdot\frac{\pi}{8\sin^2(\pi H/2)}\sum_ka_k^2\lambda_k^{1-2H}\brq
+=\frac{|\cos\pi H|}{1-\cos\pi H}\,\mathcal N_H ,
+\end{align*}
+because $2\sin^2(\pi H/2)=1-\cos\pi H$ and, by the reflection formula, $\pi H|b|/\Gamma(1-b)=c_H|\cos\pi H|$. Since $1+\frac{\cos\pi H}{1-\cos\pi H}=\kappa_H$, this is \eqref{eq:two}.
+
+\emph{Optimality.} For a single $k$ the integral in \eqref{eq:rep} is $O(\lambda_k^{-2H})$, so $G_{kk}/(c_H\lambda_k^{1-2H})\to1$. For the other constant take $a_k=\lambda_k^{H-1}$ for
+$m\le k\le m^2$ of one parity. Then $\mathcal N_H\sim c_H\log m/(2\pi)$. Uniformly for $m^{1+\eta}\le s\le m^{2-\eta}$, $S(s)\ge(1-o(1))s^{H-2}/(4\sin(\pi H/2))$, so the integral in \eqref{eq:QN} is at least
+$(1-2\eta-o(1))\log m/(16\sin^2(\pi H/2))$. Letting $m\to\infty$ and then $\eta\to0$, $|\mathcal Q_H-\mathcal N_H|/\mathcal N_H$ reaches the bound above.
+
+\emph{Eigenvalues.} In the basis $(e_k)$ the covariance operator has the matrix $A_{kl}=G_{kl}/(\lambda_k\lambda_l)$. With $a_k=x_k/\lambda_k$, \eqref{eq:two} compares $x^\top Ax$ with the diagonal form
+$c_H\sum_k\lambda_k^{-1-2H}x_k^2$, first for finite sequences and by continuity on $\ell^2$. The Courant--Fischer principle \citep{HJ13} gives \eqref{eq:eig}. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:contour}}{the contour formula}}
+Diagonalise $A$ with eigenvalues $\beta_i\ge0$ and let $s_i$ be the coordinates of the regression of $Z$ on the normalised components, so that $\mathcal U(\zeta)=\lambda+\sum_is_i^2/(1+\zeta\beta_i)$ and
+$\lambda+\sum_is_i^2=1$. For $X=(Z+\delta)^2-cD$ and small $\operatorname{Re}w>0$, weighting by $e^{-wcD}$ leaves $Z$ Gaussian with variance $\mathcal U(2cw)$, which gives $\E e^{wX}=\mathcal M_{c,\delta}(w)$. Moreover
+\begin{equation}\label{eq:rw}
+\begin{gathered}
+r_c(w)=1-2\lambda w-\sum_i\frac{2s_i^2w}{1+2cw\beta_i},\brk
+\operatorname{Im}r_c(w)=-2\operatorname{Im}w\Big(\lambda+\sum_i\frac{s_i^2}{|1+2cw\beta_i|^2}\Big).
+\end{gathered}
+\end{equation}
+So for $\operatorname{Re}w>0$ we have $|r_c(w)|\ge\max(1-2|w|,2\lambda|\operatorname{Im}w|)$, and $r_c$ can be a nonpositive number only for real $w\ge\frac12$. Also $|\mathcal D(2cw)|\ge1$. The exponent
+in \eqref{eq:M} is $\delta^2/(1/w-2\mathcal U(2cw))$, and its real part is at most zero when $\operatorname{Re}w/|w|^2\le2\lambda$, since $\operatorname{Re}\mathcal U\ge\lambda$. Hence
+$\mathcal M_{c,\delta}(w)=O(|\operatorname{Im}w|^{-1/2})$ away from the real axis.
+
+Put $\vartheta=\frac12\cos^2\varphi\in(\frac14,\frac12)$. Then $\mathcal M(w)/w$ is integrable on $\operatorname{Re}w=\vartheta$, $P(X=0)=0$ because $\lambda>0$, and Laplace inversion gives
+$P(X>0)=\frac1{2\pi\mathrm i}\int_{\operatorname{Re}w=\vartheta}\mathcal M(w)\frac{\dd w}w$. The curve
+$w=\frac12\cosh^2(t+\mathrm i\varphi)=\frac14(1+\cosh2t\cos2\varphi+\mathrm i\sinh2t\sin2\varphi)$ is the right branch of a hyperbola. It meets the real axis only at $\vartheta$, lies to the right of the line, and its asymptotes have the angles
+$\pm2\varphi$. The region between the line and the curve contains no real point, so $\mathcal M(w)/w$ is analytic there, and on arcs of radius $R$ in the region it is $O(R^{-3/2})$. We may
+therefore integrate along the curve. With $\dd w/w=2\tanh\tau\dd t$ this gives $P(X>0)=\frac1{\pi\mathrm i}\int_{\mathbb R}F(t)\dd t$, and \eqref{eq:contour} follows from $F(-t)=-\overline{F(t)}$.
+
+For $|\operatorname{Im}t|\le a$ the angle $\varphi+\operatorname{Im}t$ stays in $(0,\pi/4)$, so $F$ is analytic and decays uniformly in this strip. Poisson summation for the points $k(j+\frac12)$, $j\in\mathbb Z$, and a shift of the
+contour by $\pm\mathrm ia$ give $|k\sum_jF(k(j+\frac12))-\int F|\le\sum_{m\ge1}e^{-2\pi am/k}(N_-+N_+)$, which is \eqref{eq:mid}. In the computations $N_\pm$ and the truncated part of the sum are bounded with
+\eqref{eq:rw} and $|\mathcal D(\zeta)|^2\ge\prod_i(1+2\beta_i^-\operatorname{Re}\zeta+(\beta_i^-)^2|\zeta|^2)$ for lower bounds $\beta_i^-$ of the leading eigenvalues. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{lem:lambda}}{the conditional variance}}
+Let $w(s)=c_1\{s(1-s)\}^{1/2-H}$ with $c_1^{-1}=2H\Gamma(\frac32-H)\Gamma(H+\frac12)$, and $M=\int_0^1w\dd B_H$. Then $\Cov(M,B_H(r))=r$ for $0\le r\le1$ \citep{NVV99}. (For $H>\frac12$ this is
+$\int_0^1\{s(1-s)\}^{1/2-H}|u-s|^{2H-2}\dd s=\Gamma(\frac32-H)\Gamma(H-\frac12)$ for $0<u<1$; both sides of
+$\int_0^1w(s)\,\partial_sR(s,r)\dd s=r$ are analytic in $H\in(0,1)$.) So $\Cov(M,\Bt(r))=0$ and $\Var M=\int_0^1w=:W$. Since $B_H(r)=rZ+\Bt(r)$, $M=WZ+\int w\dd\Bt$, that is
+$Z=M/W+L$ with $L$ a function of $\Bt$ and $M$ independent of $\Bt$. Therefore $\Var(Z\mid\Bt)=\Var(M)/W^2=1/W$, and
+$W=c_1\Gamma(\frac32-H)^2/\Gamma(3-2H)$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:tail}}{the tail proposition} and closed traces}
+Let $P=A_{th}RA_{ht}$. For $\operatorname{Re}\zeta\ge0$ we have $\|R\|\le1$, so the trace norm of $P$ is at most $\omega$. The Schur complement gives
+$\det(I+\zeta A)=\det(I+\zeta A_{hh})\det(I+\zeta\Delta+\zeta O-\zeta^2P)$. Let $E=(I+\zeta\Delta)^{-1}$, $\|E\|\le1$, and $Y=E^{1/2}(\zeta O-\zeta^2P)E^{1/2}$, so $\|Y\|_{\mathrm{HS}}\le y$ and
+\[\log\mathcal D=\log\det(I+\zeta A_{hh})+\log\det(I+\zeta\Delta)+\log\det(I+Y).\]
+Expand $\log\det(I+\zeta\Delta)=\sum_k\log(1+\zeta A_{kk})$ to order $N$, with remainder at most $|\zeta|^{N+1}s_{N+1}/((N+1)(1-\gamma))$. Further, $\log\det(I+Y)=\operatorname{tr}Y-\frac12\operatorname{tr}Y^2+e$ with
+$|e|\le y^3/(3(1-y))$. As $O$ has zero diagonal, $\operatorname{tr}Y=-\zeta^2\operatorname{tr}(EP)$, and $E=I-\zeta\Delta+\zeta^2\Delta^2E$ gives the terms with $W$ and $W_1$ and an error
+$|\zeta|^2\gamma^2\omega$. In $\operatorname{tr}Y^2$ we replace $E$ by $I$ in the term $\zeta^2\operatorname{tr}(EOEO)$, with error $2|\zeta|^2\gamma\|O\|_{\mathrm{HS}}^2$, and bound the terms that contain $P$. Since
+$s_2+\|O\|_{\mathrm{HS}}^2=F_2$, the first expansion follows.
+
+For the second, block inversion gives $\mathcal V(\zeta)=g_h^\top Rg_h+e^\top E^{1/2}(I+Y)^{-1}E^{1/2}e$ with $e=g_t-\zeta A_{th}Rg_h$ and
+$\|e\|\le\|g_t\|+|\zeta|\sqrt\omega\,\|g_h\|$. Replacing $(I+Y)^{-1}$ by $I$ costs at most $\|e\|^2y/(1-y)$. Then insert the expansion of $E$ in $e^\top Ee$. The term $\zeta^2e^\top\Delta^2Ee$ gives the first three
+terms of the error bound.
+
+\emph{Traces.} Let $\rho(r)=\Cov(Z,B_H(r))=\frac12(1+r^{2H}-(1-r)^{2H})$ and
+$m(r)=\int_0^1sR(r,s)\dd s=\frac12\big\{\frac{r^{2H}}2+\frac1{2H+2}-\frac{r^{2H+2}}{(2H+1)(2H+2)}-\frac{r(1-r)^{2H+1}}{2H+1}-\frac{(1-r)^{2H+2}}{2H+2}\big\}$.
+Integrating the covariance $R(r,s)-s\rho(r)-r\rho(s)+rs$ of the bridge, its square, and $\Cov(Z,\Bt(r))^2=(\rho(r)-r)^2$ gives
+\begin{equation}\label{eq:traces}
+\begin{aligned}
+\operatorname{tr}A&=\frac1{(2H+1)(H+1)}-\frac16,\\ \|g\|^2&=\int\rho^2-2\int r\rho+\frac13,\\
+\operatorname{tr}A^2&=\iint R^2+\frac23\int\rho^2+\frac19-4\int\rho m+2\int rm\\
+&\quad+2\Big(\int r\rho\Big)^2-\frac43\int r\rho ,
+\end{aligned}
+\end{equation}
+where all integrals are over $[0,1]$ or its square and are Beta functions, for example
+$\iint R^2=\frac1{4(2H+1)}\big\{\frac{4H+3}{4H+1}-2\mathrm B(2H+1,2H+1)\big\}$. The sums $s_p$ and $t_1$ are evaluated with the large-index expansion of ${}_1F_1$ and Hurwitz zeta functions, with
+enclosed remainders. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:edge}}{the growth proposition}}
+Let $\varepsilon=1-H$ and $K_H(r,s)=\Cov(\Bt(r),\Bt(s))$. At $H=1$ the bridge vanishes, so $K_1\equiv0$. Since $\partial_Hx^{2H}$ and $\partial_H^2x^{2H}$ are bounded on
+$[0,1]\times[\frac12,1]$, Taylor's theorem gives $K_H/\varepsilon\to k_1$ uniformly, and $\Cov(Z,\Bt(r))=\rho(r)-r=O(\varepsilon)$ uniformly. Put $g_{k,\varepsilon}=\varepsilon^{-1/2}\int_0^1e_k\Bt$. Every finite vector
+$(Z,g_{1,\varepsilon},\dots,g_{J,\varepsilon})$ is Gaussian, and its covariance converges to that of $(Z,g_1,\dots,g_J)$ with $g_k=\int e_k\mathcal G$ independent of $Z$. The tail satisfies
+\[\E\sum_{k>J}g_{k,\varepsilon}^2=\frac{\operatorname{tr}A}\varepsilon-\sum_{k\le J}\E g_{k,\varepsilon}^2\longrightarrow\int_0^1k_1(r,r)\dd r-\sum_{k\le J}\E g_k^2,\]
+which tends to zero as $J\to\infty$ by Parseval's identity. By Markov's inequality and \citet[Theorem~3.2]{Bil99},
+$(Z,D/\varepsilon)\Rightarrow(Z,\int\mathcal G^2)$ for the denominator $D$ of $T_H$. By \eqref{eq:traces}, $\int k_1(r,r)\dd r=\frac7{36}>0$, so $\int\mathcal G^2>0$ almost surely and the continuous mapping theorem gives the first claim. The limit
+$Z^2/\int\mathcal G^2$ has a continuous and strictly increasing distribution function on $(0,\infty)$, so quantiles converge. The denominators of $\tau_{H,m}^2$ and $t_{H,B}^2$ are finite sums of squares of continuous linear functionals of
+$\Bt$, by \eqref{eq:ibp}. After division by $\varepsilon$ they converge jointly with $Z$, and the limit is positive because \cref{thm:eig} and $c_H/\varepsilon\to2\pi$ give
+$\lim G_{kk}/\varepsilon\ge1/k$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:exactn}}{the finite-sample laws}}
+With $Z=a^\top y/\sqrt v$ and $Y=M^{1/2}y/\sqrt v$ the statistic is $Z^2/\sum_kY_k^2$, and the covariances are those stated. Since $M\mathbf 1=0$, $a$ is not in the range of $M$, so
+$\Var(a^\top x\mid Mx)=\min_z(a-Mz)^\top\Gamma(a-Mz)>0$. Only $\zeta=2cw$ depends on the cutoff. For fractional Gaussian noise, $\sum_{t\le k}u_t=B_H(k)$ up to scale. By self-similarity
+$(B_H(k))_{k\le n}\overset d=(n^HB_H(k/n))_{k\le n}$, so $n(\bar x-\mu_0)^2\overset d=n^{2H-1}Z^2$ jointly with $n^{-2}\sum_k\hat S_k^2\overset d=n^{2H-2}\sum_k\Bt(k/n)^2$. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:short}}{the shortest sets}}
+In the limit model we observe $X=m+\sigma Z$ and $V=\sigma\Lambda$ with unknown $m$ and $\sigma>0$. An equivariant set has the form
+$C=\{m:(X-m,V)\in\mathcal A\}$ with $\mathcal A\subset\mathbb R^{1+q}$ invariant under multiplication by positive scalars, so its law depends on $H$ only and we take $\sigma=1$. Let $\varphi_H$ and $\psi_H$ be the densities of $(Z,\Lambda)$ and $\Lambda$. Then
+\begin{gather*}
+P_H(m\in C)=\int_{\mathcal A}\varphi_H(y,v)\dd y\dd v,\\
+E_H[\text{length}]=\iint\mathbf 1_{\mathcal A}(y,v)\dd y\,\psi_H(v)\dd v .
+\end{gather*}
+Integrate first along rays: $\int_0^\infty\varphi_H(ty,tv)t^q\dd t=C_qf_H(y,v)$ and $\int_0^\infty\psi_H(tv)t^q\dd t=C_q'h_H(v)$, with constants that do not depend on $H$. Both quantities are therefore integrals over directions in
+$\mathcal A$, with densities $C_qf_H$ and $C_q'h_H$. Minimising $J^{-1}\sum_jE_{H_j}[\text{length}]$ subject to $\sum_jw_jP_{H_j}(m\in C)\ge1-\alpha$ is a Neyman--Pearson problem, and its solution contains the directions in which
+$\kappa\sum_jw_jf_{H_j}\ge J^{-1}\sum_jh_{H_j}$. A set with miss rate at most $\alpha$ at every $H$ satisfies the constraint, which gives the lower bound. For fixed $v\ne0$,
+$f_{H_j}(y,v)\to0$ as $|y|\to\infty$ while the right-hand side is positive and does not depend on $y$, so $C$ is bounded. \qed
+
+\section{The uniform certificate}\label{app:uniform}
+
+This appendix proves \cref{thm:uniform}. Fix a level $p$, put $\alpha=1-p$ and $c=c_p(H)$, and let $\varphi=0.39$, $k=0.078$, $\tau_j=k(j+\frac12)+\mathrm i\varphi$ and $\zeta_j=c\cosh^2\tau_j$. Take a head of $64$ modes ($h=32$ of each parity). Let $f_K(H)$ be the
+sum in \eqref{eq:mid} over $0\le j<K$ (with $K$ between <<Kmin>> and <<Kmax>> depending on $p$) in which $\log\mathcal D(\zeta)$ is replaced by $\log\det(I+\zeta A_{hh})+\zeta s_1-\frac12\zeta^2s_2+\frac13\zeta^3s_3$ and
+$\mathcal V(\zeta)$ by $g_h^\top Rg_h+\|g_t\|^2$. For complex $H$ the imaginary part $\operatorname{Im}F_j$ of a summand means $\{F_j(H)-\overline{F_j(\bar H)}\}/(2\mathrm i)$, which is analytic in $H$. Then
+\begin{equation}\label{eq:three}
+\begin{aligned}
+|P(T_H>c_p(H))-\alpha|&\le|f_K(H)-\alpha|\brq+|f_K(H)-P(T_H>c_p(H))| .
+\end{aligned}
+\end{equation}
+
+\emph{Step 1: analytic extension.} The entries of $A$ and $g$ are analytic in $H$ for $\operatorname{Re}H>0$ and vanish at $H=1$, where the bridge degenerates, so $c_p(H)A$ has a removable singularity there. Let $E_\rho$ be the ellipse with foci $\frac12$ and $1$ and
+parameter $\rho=2$; it meets the real axis at $0.4375$ and $1.0625$. We cover its boundary by <<arcs_lo>>--<<arcs_hi>> arcs, depending on the level, and enclose on each arc, in complex ball arithmetic, the head determinants, the factors $r_j$ and $f_K$. No enclosure of $\det(I+\zeta_jA_{hh})$ or
+of its product with $r_j$ contains zero, and their winding numbers along the boundary are zero. By the argument principle they have no zeros in $E_\rho$. The square roots in $f_K$ are therefore analytic in $E_\rho$, and the enclosures give
+$|f_K-\alpha|\le M$ there, with $M$ between $<<M_lo>>$ and $<<M_hi>>$.
+
+\emph{Step 2: interpolation.} Let $P_N$ be the polynomial that interpolates $f_K-\alpha$ at the $N=36$ Chebyshev points of $[\frac12,1]$ and let $\gamma_m$ be its Chebyshev coefficients, enclosed from ball values of $f_K$ at the nodes. The classical
+bound for analytic functions \citep{TW14} gives
+\[\sup_{\frac12\le H\le1}|f_K(H)-\alpha|\le\sum_{m<N}|\gamma_m|+\frac{4M\rho^{1-N}}{\rho-1}.\]
+The first term is at most $<<node_max>>$ and the second at most $<<interp_max>>$.
+
+\emph{Step 3: what $f_K$ omits.} We cover $[\frac12,1-10^{-6}]$ by <<surf_intervals>> intervals of length at most $\min\{0.005,0.05(1-H)\}$. On each we bound the last term of \eqref{eq:three} in real ball arithmetic by the sum of three errors: the
+midpoint rule, from \eqref{eq:mid}; the nodes $j\ge K$; and the terms of \cref{prop:tail} that $f_K$ omits. All three need lower bounds of $|\mathcal D(\zeta)|$ and $|r_c|$ that hold on a whole interval of $H$. The first follows from the
+eigenvalue bounds \eqref{eq:eig} and the second from \eqref{eq:rw} with \cref{lem:lambda}. The omitted couplings are bounded through the large-index expansion of $\lambda_kr_k$, whose differences carry the factor
+$1-H$ that compensates the growth of $c_p(H)$. The largest total over the intervals and levels is $<<disc_max>>$.
+
+The sum of the bounds is $\varepsilon_p$ in \cref{tab:surface}. The restriction $H\le1-10^{-6}$ comes from the relative width of the last intervals. \qed

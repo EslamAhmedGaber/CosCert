@@ -1,7 +1,11 @@
-# Empirical series
+# Data
 
-`nile_minima_622_1284.csv` contains the series analysed in Section 6: the 663 annual minimum water levels of the Nile, in centimetres, at the Roda Gauge, AD 622–1284 (Toussoun 1925), distributed as `NileMin` in the R package longmemo (Beran 1994). Columns: `year_ad`, `min_level_cm`. There are no missing values. The illustrative reference level in Section 6 is 1,100 cm. [Source series](https://github.com/cran/longmemo/blob/master/data/NileMin.R)
-
-Run `python code/experiments/e13_empirical.py` from the repository root to reproduce `results/E13_empirical.json`, `results/E13_empirical.csv` and, through `code/manuscript/make_numbers.py`, Table 9 and the numbers of Section 6.
-
-In the empirical CSV, columns ending in `_reference` or beginning with `ci95_reference_` give each comparator's own cutoff, interval, p-value and decision. Blank cells denote inapplicable quantities.
+- `nile_minima_622_1284.csv`: annual minimum water level of the Nile at the Roda gauge, AD 622-1284, in centimetres (Toussoun 1925); 663 values, no
+  gaps. Distributed as `NileMin` in the R package longmemo (https://cran.r-project.org/package=longmemo).
+- `series/NBSdiff1kg.R`, `.Rd`: 289 weighings of the NBS 1 kg check standard, deviations from 1 kg in micrograms, unchanged from the R package
+  longmemo (licence GPL-2 or later), with its documentation page.
+- `ledger_critical_values.csv`: 245 published critical values with source, table, page, normalisation and tail. The paper audits 233 of them; the other 12
+  are eight values for a different statistic and four mirrored lower-tail points of values already counted (Section S.4).
+- `ledger_rejection_rates.csv`: published simulated rejection rates used as external checks.
+- `archive_v1/`: results of the earlier implementation: exact finite-sample sizes (`E3_rates_*`), plug-in simulations (`E3b_*`, `E3d_*`), audit inputs
+  (`E4_*`), rescaled cutoffs (`E6b_*`) and fixed-smoothing power (`E7_*`). They are inputs of figures 4 and 6 and independent checks elsewhere.

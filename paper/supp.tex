@@ -1,0 +1,316 @@
+% Supplementary Material for CosCert: one self-contained source.
+\documentclass[final,3p,11pt]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\biboptions{sort&compress}
+\usepackage{graphicx,booktabs,xcolor,array,longtable}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{placeins}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTcapwidth}{\textwidth}
+\definecolor{cosblue}{HTML}{1F4E8C}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=cosblue,citecolor=cosblue,urlcolor=cosblue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+\hypersetup{pdftitle={Supplementary Material: <<title_plain>>},pdfauthor={Eslam Ahmed, Mohamed A. El-Beltagy, Ahmed Etman, Sroor M. Elnady}}
+\journal{Computational Statistics \& Data Analysis}
+\renewcommand{\thesection}{S.\arabic{section}}
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+\renewcommand{\thepage}{S\arabic{page}}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{S.\arabic{proposition}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\Bt}{\widetilde B_H}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\sd}{sd}
+\newcommand{\CosCert}{\textsc{CosCert}}
+\setcounter{LTchunksize}{1000}
+\newcommand{\contfoot}[1]{\midrule\multicolumn{#1}{r@{}}{\footnotesize\itshape continued on the next page}\\\endfoot\bottomrule\endlastfoot}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Material for\\ <<title>>}
+\author[a]{Eslam Ahmed}
+\author[a]{Mohamed A. El-Beltagy}
+\author[a]{Ahmed Etman}
+\author[a,b,c]{Sroor M. Elnady\corref{cor1}}\ead{sroor2016@eng.cu.edu.eg}
+\cortext[cor1]{Corresponding author.}
+\affiliation[a]{organization={Department of Engineering Mathematics and Physics, Faculty of Engineering, Cairo University}, city={Giza}, postcode={12613}, country={Egypt}}
+\affiliation[b]{organization={School of Aeronautics and Astronautics, Zhejiang University}, city={Hangzhou}, postcode={310027}, country={China}}
+\affiliation[c]{organization={Center for Research on Microgrids (CROM), Huanjiang Laboratory}, city={Zhuji, Shaoxing}, postcode={311800}, country={China}}
+\end{frontmatter}
+
+\noindent Section, theorem, equation and table numbers without the letter S refer to the main paper. \Cref{s:cv} converts between published
+normalisations and gives the full critical-value tables. \Cref{s:unknown} adds results for unknown memory and \cref{s:finite} the finite-sample sizes.
+\Cref{s:ledger} is the audit ledger. \Cref{s:trunc} describes the certified truncation used as an independent route, and
+\cref{s:repro} explains how every number, figure and table is rebuilt.
+
+\section{Normalisations and critical values}\label{s:cv}
+
+Published versions of the first statistic differ by constant factors and by the tail they tabulate. \Cref{t:norm} converts them to the quantiles $q_p$
+of $T_H$. A signed statistic $t$ with $T_H=2t^2$ and one-sided level $a$ corresponds to $q_{1-2a}$. Using a value from the wrong row changes
+the level of the test.
+
+\begin{table}[!htbp]\centering
+\caption{Published normalisations and their conversion to quantiles $q_p$ of $T_H$.}\label{t:norm}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll@{}}\toprule
+source & tabulated quantity & relation to $T_H$ & conversion\\\midrule
+\citet{Lob01}, Table 1, $K=1$ & upper points of $U_1=T_n$ & $U_1\Rightarrow T_H$ & $q_p$ directly\\
+\citet{AP97}, Table I, $k=1$ & quantiles $z_p$ of $Z_u$ & $Z_u\overset d=Z/(\int\Bt^2)^{1/2}$ \citep{AP02} & $q_{2p-1}=z_p^2$\\
+\citet{KV02}, Table I & quantiles $x_p$ of $t^\ast$ & $t^\ast=Z/(2\int\Bt^2)^{1/2}$ & $q_{2p-1}=2x_p^2$\\
+\citet{MP09}, Tables 1--9, $b=1$ & upper points $x_a$ of $t$ & $t=Z/(2\int\Bt^2)^{1/2}$ & $q_{1-2a}=2x_a^2$\\
+\citet{HI17}, Table 1 & two-sided $5\,\%$ points $c$ of $\tau$ & $\tau\Rightarrow\tau_{H,m}$ & none needed\\
+\citet{KPSS92}, Table 1 & upper points of $\eta_\mu$, $\eta_\tau$ & $\eta_\mu\Rightarrow\int\widetilde B_{1/2}^2$ & denominator only\\
+\bottomrule\end{tabular}
+\end{table}
+
+\Cref{t:sn} gives six quantiles of $T_H$ for $61$ values of $H$, and \cref{t:fixed} the two-sided $5\,\%$ critical values of the fixed-smoothing
+tests. Every printed digit is correct: both ends of the certified bracket round to the printed number. At $H<\frac12$ some
+entries have fewer digits because the brackets are wider there. The archive holds the brackets themselves, and in addition the $1\,\%$ and $10\,\%$ values and all $m\le16$, for
+$99$ values of $H$.
+
+{\small\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Certified quantiles $q_p$ of $T_H$. The $5\,\%$ test rejects when $T_n>q_{0.95}$.}\label{t:sn}\\\toprule
+$H$ & $q_{0.80}$ & $q_{0.90}$ & $q_{0.95}$ & $q_{0.975}$ & $q_{0.98}$ & $q_{0.99}$\\\midrule\endfirsthead
+\multicolumn{7}{@{}l}{\tablename~\thetable{} (continued)}\\[2pt]
+\toprule $H$ & $q_{0.80}$ & $q_{0.90}$ & $q_{0.95}$ & $q_{0.975}$ & $q_{0.98}$ & $q_{0.99}$\\\midrule\endhead
+\contfoot{7}
+<<tab_sn>>
+\end{longtable}}
+
+\begin{table}[!htbp]\centering
+\caption{Certified two-sided 5\% critical values of $|\tau_{H,m}|$ and $|t_{H,B}|$.}\label{t:fixed}
+\small\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+ & \multicolumn{5}{c}{periodogram, $m$} & \multicolumn{4}{c}{EWC, $B$}\\\cmidrule(lr){2-6}\cmidrule(l){7-10}
+$H$ & 1 & 2 & 4 & 8 & 16 & 4 & 8 & 16 & 32\\\midrule
+<<tab_fixed>>
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Unknown memory: further results}\label{s:unknown}
+
+\paragraph{The nine settings} \Cref{t:nine} reports the LF interval in the limit model for each pair $(q,\bar H)$. The weights were found
+with $10\,000$ draws per grid point. The constant $\kappa$ was then fixed with $10^6$ fresh draws per grid point, and the lower bound of
+\Cref{t:nine} uses the same draws, so that interval and bound are compared like for like. Miss rates come from a further $400\,000$ draws (standard error at
+most $0.04$) and lengths from $40\,000$. The same check at the midpoints between neighbouring values of $H$ gives miss rates of at most <<btw_max>>\,\% in all nine settings. The weights concentrate on $\bar H$: the hardest case is the longest memory that the user admits. The
+set $C(x)$ of the main paper can be empty when the coordinates look unlike any memory in the range. Its share is in the table. We
+then report the point where the mixture density is largest, and such samples count as misses.
+
+\begin{table}[!htbp]\centering
+\caption{The LF interval in the limit: worst miss rate, average length, lower bound, and average length with known $H$, in units of $\sd(\bar x)$.}\label{t:nine}
+\small\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}llrrrrrrl@{}}\toprule
+$q$ & $\bar H$ & miss (\%) & length & bound & excess (\%) & known $H$ & empty (\%) & largest weight\\\midrule
+<<tab_nine>>
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{The widest range} \Cref{t:nn} extends the comparison of the main paper to $\bar H=0.99$, with all twelve methods on the same samples. At $n=100$ no method gives a
+short valid interval. At $n=500$ the widened Upper rule is shorter than the LF interval, but it needs a widening factor that a user would not know.
+
+\begin{table}[!htbp]\centering
+\caption{Nominal 95\% intervals over the family with $H\le0.99$: worst miss rate (\%), mean length in units of $\sd(\bar x)$, and mean length once widened to a worst miss rate of 5\%.}\label{t:nn}
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{$n=100$} & \multicolumn{3}{c}{$n=500$}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+interval & miss & length & widened & miss & length & widened\\\midrule
+<<tab_99>>
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Outside the family} \Cref{t:rob} lists the miss rates for $18$ designs that were not used to build or calibrate the interval. The hardest case for every
+competing method is a negative moving average with $H=0.9$: it flattens the spectrum at the frequencies that the methods use and so hides part of the memory.
+
+\begin{table}[!htbp]\centering
+\caption{Miss rates (\%) of nominal 95\% intervals outside the family, 20\,000 samples per design.}\label{t:rob}
+\footnotesize\setlength{\tabcolsep}{3.2pt}\begin{tabular}{@{}llrrrrrrrrrrrrrr@{}}\toprule
+ & & \multicolumn{7}{c}{$n=100$} & \multicolumn{7}{c}{$n=500$}\\\cmidrule(lr){3-9}\cmidrule(l){10-16}
+ & & \multicolumn{3}{c}{LF, $\bar H$} & \multicolumn{2}{c}{$\tau_{n,4}$} & & & \multicolumn{3}{c}{LF, $\bar H$} & \multicolumn{2}{c}{$\tau_{n,4}$}\\\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){10-12}\cmidrule(lr){13-14}
+short-run dynamics & $H$ & .9 & .95 & .99 & Upper & LW & MAC & sub. & .9 & .95 & .99 & Upper & LW & MAC & sub.\\\midrule
+<<tab_rob>>
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Finite-sample sizes}\label{s:finite}
+
+\Cref{t:size} gives the size of five tests at nominal $5\,\%$ in two situations: with the certified limit cutoff at the true $H$
+(exact, Proposition~<<ref:prop:exactn>>) and with the cutoff at the local Whittle estimate (simulated, $40\,000$ samples, standard error about $0.1$ to $0.2$). The estimate uses
+$\lfloor n^{0.65}\rfloor$ frequencies and is truncated to $[\frac12,0.99]$. \Cref{t:bw} varies the bandwidth: more frequencies help
+under pure long memory, but they let in short-run dynamics when these are present.
+
+{\footnotesize\setlength{\tabcolsep}{5pt}\begin{longtable}{@{}lrrrrrrrrrrr@{}}
+\caption{Size (\%) of nominal 5\% tests with known $H$ (exact) and with the local Whittle estimate (simulated).}\label{t:size}\\\toprule
+ & & \multicolumn{5}{c}{known $H$} & \multicolumn{5}{c}{estimated $H$}\\\cmidrule(lr){3-7}\cmidrule(l){8-12}
+$H$ & $n$ & $T_n$ & $\tau_{n,1}$ & $\tau_{n,4}$ & $\tau_{n,16}$ & $t_{n,8}$ & $T_n$ & $\tau_{n,1}$ & $\tau_{n,4}$ & $\tau_{n,16}$ & $t_{n,8}$\\\midrule\endfirsthead
+\multicolumn{12}{@{}l}{\tablename~\thetable{} (continued)}\\[2pt]
+\toprule $H$ & $n$ & $T_n$ & $\tau_{n,1}$ & $\tau_{n,4}$ & $\tau_{n,16}$ & $t_{n,8}$ & $T_n$ & $\tau_{n,1}$ & $\tau_{n,4}$ & $\tau_{n,16}$ & $t_{n,8}$\\\midrule\endhead
+\contfoot{12}
+<<tab_size>>
+\end{longtable}}
+
+\begin{table}[!htbp]\centering
+\caption{Simulated size (\%) with a local Whittle estimate from $\lfloor n^\gamma\rfloor$ frequencies, 40\,000 samples.}\label{t:bw}
+\small\begin{tabular}{@{}lllrrrrrr@{}}\toprule
+ & & & \multicolumn{3}{c}{$H=0.7$} & \multicolumn{3}{c}{$H=0.9$}\\\cmidrule(lr){4-6}\cmidrule(l){7-9}
+model & test & $\gamma$ & $n=100$ & $500$ & $2000$ & $n=100$ & $500$ & $2000$\\\midrule
+<<tab_bw>>
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Audit ledger}\label{s:ledger}
+
+\Cref{t:src} names the document that we read for each source. The files \path{ledger_critical_values.csv} (<<n_led_cv>> values, of which $233$ are distinct entries of the audit) and
+\path{ledger_rejection_rates.csv} (<<n_led_rr>> published rejection rates) record each value with its page, statistic, normalisation, tail and
+simulation design. The $12$ further values are the working-paper version of the table of \citet{KPSS92} and the lower-tail
+points of \citet{KV02}, which mirror the upper ones.
+
+\begin{table}[!htbp]\centering
+\caption{Documents read for the audit.}\label{t:src}
+\small\begin{tabular}{@{}lll@{}}\toprule
+source & version & location\\\midrule
+\citet{Lob01} & journal & Table 1, p.~1067\\
+\citet{AP97} & journal & Table I, p.~677\\
+\citet{KV02} & working paper, February 2001 & Table I, p.~4\\
+\citet{KPSS92} & journal & Table 1, p.~166\\
+\citet{HI17} & accepted manuscript & Table 1, p.~10\\
+\citet{MP09} & technical report, 1 December 2009 & Tables 1--9\\
+\bottomrule\end{tabular}
+\end{table}
+
+In the tables, \emph{size} is the probability that the test with the published critical value rejects under the limit law, and $z$ is its deviation from the nominal level
+in units of the simulation standard error $\{\alpha(1-\alpha)/N\}^{1/2}$ of the source with $N$ replications. Values without $z$ were computed by the sources, not simulated.
+
+\begin{table}[!htbp]\centering
+\caption{Short memory, $H=\frac12$: the 21 published values.}\label{t:lh}
+\small\begin{tabular}{@{}llrrrrr@{}}\toprule
+source & entry & $\alpha$ & published & exact & size (\%) & $z$\\\midrule
+<<tab_ledger_half>>
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Hualde and Iacone} \Cref{t:lhi,t:lhu} cover their Table~1. One standard error is $<<hi_se>>$ percentage points. For $H<\frac12$ the columns \emph{des.}\ give the exact size under a stationary ARFIMA$(0,\delta,0)$ process with $10\,000$
+observations, which we infer to be their simulation design. The $28$ values that are beyond three standard errors of the limit are all within
+$<<hi_design_z>>$ standard errors of this law: the simulations were accurate, but at $H=0.01$ and $0.1$ a sample of $10\,000$ is still far from the limit.
+
+\begin{table}[!htbp]\centering
+\caption{Two-sided 5\% critical values of \citet{HI17} for $H<\frac12$: published value (cv), its size (\%) in the limit, and its size (\%) under the inferred simulation design. Bold: beyond three standard errors.}\label{t:lhi}
+\footnotesize\setlength{\tabcolsep}{3.1pt}\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{$H=0.01$} & \multicolumn{3}{c}{$H=0.1$} & \multicolumn{3}{c}{$H=0.2$} & \multicolumn{3}{c}{$H=0.3$} & \multicolumn{3}{c}{$H=0.4$}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(l){14-16}
+$m$ & cv & limit & des. & cv & limit & des. & cv & limit & des. & cv & limit & des. & cv & limit & des.\\\midrule
+<<tab_hi_lo>>
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Two-sided 5\% critical values of \citet{HI17} for $H\ge\frac12$: published value (cv) and its size (\%) in the limit.}\label{t:lhu}
+\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{$H=0.5$} & \multicolumn{2}{c}{$H=0.6$} & \multicolumn{2}{c}{$H=0.7$} & \multicolumn{2}{c}{$H=0.8$} & \multicolumn{2}{c}{$H=0.9$} & \multicolumn{2}{c}{$H=0.99$}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+$m$ & cv & size & cv & size & cv & size & cv & size & cv & size & cv & size\\\midrule
+<<tab_hi_up>>
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{McElroy and Politis} \Cref{t:lmp} evaluates their fitted polynomials at $b=1$ for the Bartlett kernel. Their simulated paths have $1000$ steps; the last column uses the exact law
+of that discrete design. It differs from the limit by at most $<<mp_design_gap>>$ standard errors, so discretisation does not explain the deviations at $H=0.1$ and $0.3$.
+
+\begin{table}[!htbp]\centering
+\caption{Values from the polynomials of \citet{MP09}: size in the limit, and $z$ in the limit and under their discrete design.}\label{t:lmp}
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$H$ & $\alpha$ & published & exact & size (\%) & $z$, limit & $z$, design\\\midrule
+<<tab_ledger_mp>>
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Certified truncation: an independent route}\label{s:trunc}
+
+The contour formula evaluates all modes at once. As an independent check we also enclose $P(T_H\le c)$ for $\frac12\le H<1$ in the classical way: keep $J$ cosines, bound
+the remainder, and invert a characteristic function. The two routes have separate code and share only the closed form of the Gram matrix.
+
+Let $W_J=\sum_{k\le J}\Lambda_k^2/\lambda_k^2$ and $R_J=\sum_{k>J}\Lambda_k^2/\lambda_k^2$, so that $D=W_J+R_J$, and put $X_J=Z^2-cW_J$, $\tau_J=\E R_J=\operatorname{tr}A-\sum_{k\le J}A_{kk}$ and
+$\bar\mu_J=c_H\lambda_{J+1}^{-1-2H}$, where $c_H=\Gamma(2H+1)\sin\pi H$.
+
+\begin{proposition}[Truncation]\label{p:trunc}
+Let $\frac12\le H<1$ and $c,t>0$, and put $s_{\mathrm{hi}}=\tau_J+2(\bar\mu_J\tau_Jt)^{1/2}+2\bar\mu_Jt$ and $s_{\mathrm{lo}}=\max\{0,\tau_J-2(\bar\mu_J\tau_Jt)^{1/2}\}$. Then
+\begin{equation}\label{e:trunc}
+P(X_J\le c\,s_{\mathrm{lo}})-e^{-t}\le P(T_H\le c)\le P(X_J\le c\,s_{\mathrm{hi}})+e^{-t}.
+\end{equation}
+For $x\ge0$ and $0<\vartheta<\frac12$, let $\mathcal M_J(w)=\E e^{wX_J}$, which is given by equation \textup{(<<ref:eq:M>>)} with the first $J$ modes and $\delta=0$. Let $\nu_1,\dots,\nu_N$ be
+lower bounds for the $N$ largest $-\theta_i$, where $\theta_i$ are the eigenvalues of the quadratic form $X_J$. If $2S\nu_i>1$ for all $i\le N$, then
+\begin{align}
+P(X_J>x)&=\frac1\pi\int_0^S\operatorname{Re}\frac{\mathcal M_J(\vartheta+\mathrm is)\,e^{-(\vartheta+\mathrm is)x}}{\vartheta+\mathrm is}\dd s+\epsilon,\label{e:brom}\\
+|\epsilon|&\le\frac{2\,e^{-\vartheta x}}{\pi N(1-2\vartheta)^{1/2}}\prod_{i\le N}(2S\nu_i)^{-1/2}.\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+In law $R_J=\sum_i\mu_i\xi_i^2$ with independent standard normal $\xi_i$ and $\sum_i\mu_i=\tau_J$. Theorem~<<ref:thm:eig>>, applied to sequences supported on $k>J$, gives $0\le\mu_i\le\bar\mu_J$ because
+$\max(1,\kappa_H)=1$ for $H\ge\frac12$. Hence $\sum_i\mu_i^2\le\bar\mu_J\tau_J$, and Lemma~1 of \citet{LM00} gives $P(R_J\ge s_{\mathrm{hi}})\le e^{-t}$ and $P(R_J\le s_{\mathrm{lo}})\le e^{-t}$. On $R_J<s_{\mathrm{hi}}$ the event
+$Z^2\le cD$ implies $X_J\le cs_{\mathrm{hi}}$, and on $R_J>s_{\mathrm{lo}}$ it is implied by $X_J\le cs_{\mathrm{lo}}$. This holds whatever the dependence between $R_J$ and $X_J$, and proves \eqref{e:trunc}.
+
+The form $X_J$ is $Z^2$ minus a positive semi-definite form, so it has one positive eigenvalue, at most $\operatorname{Var}Z=1$, and $\mathcal M_J$ is finite for $0\le\operatorname{Re}w<\frac12$. The integral over $(0,\infty)$ is the inversion formula
+for $y\mapsto e^{\vartheta y}P(X_J>x+y)$. On $\operatorname{Re}w=\vartheta$ the factor $|1-2w\theta_i|$ is at least $1-2\vartheta$ for the positive eigenvalue, and at least $\max(1,2s\nu_i)$ for a negative one with $-\theta_i\ge\nu_i$. So for
+$s\ge S$ the integrand is at most $e^{-\vartheta x}(1-2\vartheta)^{-1/2}s^{-1}\prod_{i\le N}(2s\nu_i)^{-1/2}$, whose integral over $(S,\infty)$ is $\pi$ times the bound.
+\end{proof}
+
+We use $J=16\,384$, $t=25$ and $\vartheta=\frac14$. The integral in \eqref{e:brom} is enclosed by the adaptive ball quadrature of \citet{Joh18}, the eigenvalue bounds $\nu_i$ by Gershgorin discs and Cauchy interlacing
+\citep{HJ13}, and the $J$-mode determinant by a head--tail split like that of Proposition~<<ref:prop:tail>>. \Cref{t:routes} compares the two routes at the points of Section~<<ref:sec:contour>>. In every case the narrower enclosure lies inside the wider
+one. The route was also used to bracket the $300$ quantiles with $H=0.50,0.51,\dots,0.99$; all $300$ brackets contain the values of \cref{t:sn}.
+
+\begin{table}[!htbp]\centering
+\caption{The two certified routes at $q_{0.95}(H)$: set-up time and time per probability in seconds, one thread, and width of the enclosure.}\label{t:routes}
+\small\begin{tabular}{@{}lrrrlrrlr@{}}\toprule
+ & & \multicolumn{3}{c}{truncation, $J=16\,384$} & \multicolumn{3}{c}{contour formula}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$H$ & $c$ & set-up & time & width & set-up & time & width & ratio\\\midrule
+<<tab_routes>>
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Rebuilding the results}\label{s:repro}
+
+The archive \path{CosCert_Code_and_Data.zip} contains the package \path{coscert} (contour formula, uniform certificate, LF interval), the package \path{p3} (truncation route, simulation), the
+experiments, their stored results, and the scripts that write every number, table and figure of the paper from those results. The scripts stop if a statement in the text no longer agrees with the
+results. The \path{README.md} gives the commands. The computations use Python with \path{python-flint} \citep{Joh17}, NumPy and SciPy. \Cref{t:map} maps experiments to results, and
+\cref{t:checks} lists the independent checks.
+
+\begin{table}[!htbp]\centering
+\caption{Experiments and the results that depend on them.}\label{t:map}
+\footnotesize\begin{tabular}{@{}lll@{}}\toprule
+script & content & used in\\\midrule
+\path{e1_surface_certificate.py} & uniform certificate & Theorem~<<ref:thm:uniform>>, Table~<<ref:tab:surface>>\\
+\path{e2_tables.py} & certified critical values & Table~<<ref:tab:cv>>, \cref{t:sn,t:fixed}\\
+\path{e3_checks.py} & closed form, convergence in $n$, timing & Section~<<ref:sec:contour>>, \cref{t:routes}\\
+\path{e4_power_audit.py} & certified power, audit & Sections~<<ref:sec:power>> and~<<ref:sec:audit>>, \cref{t:lh,t:lhi,t:lhu,t:lmp}\\
+\path{e5_unknown_memory.py} & LF interval and lower bound & Section~<<ref:sec:unknown>>, \cref{t:nine}\\
+\path{e5_between_grid.py} & miss rates between grid values & \cref{s:unknown}\\
+\path{e6_benchmark.py} & comparison on common samples & Table~<<ref:tab:unknown>>, \cref{t:nn,t:rob}\\
+\path{e7_empirical.py} & Nile and mass series & Table~<<ref:tab:empirical>>\\
+\path{e8_finite_check.py} & exact sizes, second implementation & Section~<<ref:sec:finite>>\\
+\path{e9_figure_data.py} & curves and off-grid checks & Figures~<<ref:fig:contour>> and~<<ref:fig:headline>>\\
+\path{archive_v1/} & sizes, plug-in simulations, power & \cref{t:size,t:bw}, Figures~<<ref:fig:finite>> and~<<ref:fig:power>>\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Independent checks.}\label{t:checks}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}\toprule
+quantity & compared with & largest difference\\\midrule
+law of $T_{1/2}$ at seven points & closed form \citep{AP97} & $<<half_dev>>$\\
+$<<t_n>>$ fixed-smoothing values at $H=\frac12$ & Student quantiles & $<<t_dev>>$, relative\\
+$300$ quantiles of $T_H$ & brackets from truncation & all inside\\
+$<<n_fixed_tex>>$ fixed-smoothing values & Ruben series in ball arithmetic & $<<fixed_dev>>$, relative\\
+formula~(<<ref:eq:surface>>) at $<<surf_nH>>$ further $H$ & direct enclosure & $<<surf_actual>>$ in size\\
+$<<fin_cells_tex>>$ exact finite-sample sizes & separate implementation & $<<fin_dev>>$\\
+exact finite-sample sizes, $<<val_n>>$ cells & simulation, $200\,000$ samples & $<<val_in>>$ inside 99\,\% intervals\\
+$<<hi2_n>>$ exact sizes & simulated rates in \citep[Table 2]{HI17} & $<<hi2_z>>$ standard errors\\
+exact law of $T_n$ as $n\to\infty$, eight $H$ & certified limit & decreases with $n$\\
+$<<arch_cells>>$ simulated rates in \cref{t:nn} and Table~<<ref:tab:unknown>> & separate run, same seeds & none\\
+\bottomrule\end{tabular}
+\end{table}
+\FloatBarrier
+

@@ -1,0 +1,167 @@
+
+\section{A contour formula for Gaussian ratios}\label{sec:contour}
+
+\subsection{The formula}
+Let $Z$ and $Y=(Y_k)$ be centred and jointly Gaussian, $\Var Z=1$, and let $D=\sum_kY_k^2$, where the covariance $A$ of $Y$
+has finite trace. Put $g_k=\Cov(Z,Y_k)$ and, for $\operatorname{Re}\zeta\ge0$,
+\begin{equation}\label{eq:DU}
+\begin{gathered}\mathcal D(\zeta)=\det(I+\zeta A),\qquad \mathcal V(\zeta)=g^\top(I+\zeta A)^{-1}g,\brk \mathcal U(\zeta)=1-\zeta\mathcal V(\zeta).\end{gathered}
+\end{equation}
+For $T_H$, $A_{kl}=G_{kl}/(\lambda_k\lambda_l)$ and $g_k=G_{0k}/\lambda_k$; for the fixed-smoothing limits and for finite
+samples $A$ is a finite matrix. A shift $\delta$ of the numerator gives local power. Let
+\begin{equation}\label{eq:M}
+\begin{gathered}
+\mathcal M_{c,\delta}(w)=\mathcal D(2cw)^{-1/2}\,r_c(w)^{-1/2}\exp\Big(\frac{\delta^2w}{r_c(w)}\Big),\brk
+r_c(w)=1-2w\,\mathcal U(2cw).
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Contour formula]\label{thm:contour}
+Suppose $\lambda:=\Var(Z\mid Y)>0$. For $c>0$, $0<\varphi<\pi/4$ and $\tau=t+\mathrm i\varphi$,
+\begin{equation}\label{eq:contour}
+P(Z^2>cD)=\frac2\pi\int_0^\infty\operatorname{Im}\Big\{\tanh\tau\;\mathcal M_{c,0}\big(\tfrac12\cosh^2\tau\big)\Big\}\dd t ,
+\end{equation}
+with principal branches, and the same formula with $\mathcal M_{c,\delta}$ gives $P((Z+\delta)^2>cD)$ for real $\delta$. Let
+$F(t)$ be the expression in braces, $0<a<\min(\varphi,\pi/4-\varphi)$ and
+$N_\pm=\int_{\mathbb R}|F(t\pm\mathrm ia)|\dd t$. The midpoint rule with step $k$ satisfies
+\begin{equation}\label{eq:mid}
+\begin{aligned}
+&\Big|P\big((Z+\delta)^2>cD\big)-\frac{2k}\pi\sum_{j\ge0}\operatorname{Im}F\big(k(j+\tfrac12)\big)\Big|\brq\le\frac{N_-+N_+}{\pi\,(e^{2\pi a/k}-1)} .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+The formula replaces the oscillating integrand of Imhof's inversion by one that decays at least like $e^{-t}$ and, for
+$T_H$, much faster (\cref{fig:contour}a). If $g=0$, as at $H=\frac12$, letting $\varphi\downarrow0$ gives
+$P(Z^2>cD)=\frac2\pi\int_0^\infty\mathcal D(c\cosh^2t)^{-1/2}\dd t/\cosh t$. The condition $\lambda>0$ says that $Z$ is not a function
+of the denominator. For the bridge it holds with a closed form.
+
+\begin{lemma}[Conditional variance]\label[lemma]{lem:lambda}
+For $0<H<1$, $\displaystyle\Var\big(B_H(1)\,\big|\,\Bt\big)=\frac{2H\,\Gamma(3-2H)\,\Gamma(H+\frac12)}{\Gamma(\frac32-H)}$.
+\end{lemma}
+
+\subsection{Enclosing the infinite determinant}
+For $T_H$ we evaluate $\mathcal D$ and $\mathcal U$ with all modes. Split the indices into a head of $2h$ modes and the
+tail, and write $A_{hh}$, $A_{ht}$, $A_{tt}$ for the blocks, $\Delta=\operatorname{diag}(A_{tt})$, $O=A_{tt}-\Delta$,
+\begin{gather*}
+R=(I+\zeta A_{hh})^{-1},\quad W=A_{ht}A_{th},\quad W_1=A_{ht}\Delta A_{th},\onetwo{\quad}{\\}\xi=A_{ht}g_t,\quad \xi_1=A_{ht}\Delta g_t,\onetwo{\\}{\quad}
+s_p=\operatorname{tr}\Delta^p,\quad t_1=g_t^\top\Delta g_t,\onetwo{\quad}{\\}\omega=\operatorname{tr}W,\quad
+F_2=\operatorname{tr}A^2-\operatorname{tr}A_{hh}^2-2\omega .
+\end{gather*}
+
+\begin{proposition}[All tail modes]\label[proposition]{prop:tail}
+Let $\operatorname{Re}\zeta\ge0$, $\gamma=|\zeta|\max_{k\in t}A_{kk}<1$ and $y=|\zeta|(\|O\|_{\mathrm{HS}}+|\zeta|\omega)<\frac12$. For every $N\ge3$,
+\begin{align*}
+\log\mathcal D(\zeta)&=\log\det(I+\zeta A_{hh})+\zeta s_1-\tfrac12\zeta^2F_2\\
+&\quad+\sum_{p=3}^N\frac{(-1)^{p+1}}p\zeta^ps_p\brq-\zeta^2\operatorname{tr}(RW)+\zeta^3\operatorname{tr}(RW_1)+e_1,\\
+\mathcal V(\zeta)&=g_h^\top Rg_h+\|g_t\|^2-\zeta t_1-2\zeta\xi^\top Rg_h\brq+\zeta^2g_h^\top RWRg_h+2\zeta^2\xi_1^\top Rg_h\brq
+-\zeta^3g_h^\top RW_1Rg_h+e_2,
+\end{align*}
+where
+\begin{align*}
+|e_1|&\le\frac{|\zeta|^{N+1}s_{N+1}}{(N+1)(1-\gamma)}+|\zeta|^2\gamma^2\omega+\frac{y^3}{3(1-y)}\\
+&\quad+\frac{|\zeta|^2}2\big(2\gamma\|O\|_{\mathrm{HS}}^2+2|\zeta|\omega\|O\|_{\mathrm{HS}}+|\zeta|^2\omega^2\big),\\
+|e_2|&\le|\zeta|\gamma t_1+2|\zeta|\gamma^2\sqrt\omega\,\|g_t\|\|g_h\|+|\zeta|^2\gamma^2\omega\|g_h\|^2\\
+&\quad+\frac y{1-y}\big(\|g_t\|+|\zeta|\sqrt\omega\,\|g_h\|\big)^2 .
+\end{align*}
+The infinite sums $\operatorname{tr}A$, $\operatorname{tr}A^2$ and $\|g\|^2$ have closed forms, given in \eqref{eq:traces}.
+\end{proposition}
+
+No mode is discarded: the tail enters through a few traces, and the error is of third order in small tail quantities.
+With $h=32$ the enclosure of a probability near $5\,\%$ has width at most $<<clk_new_w>>$ at all <<surf_nH>> values $H\ge\frac12$ behind \cref{fig:headline}c. For $H<\frac12$ the
+eigenvalues decay slowly and we use $h=128$ or $256$. \Cref{thm:eig} supplies lower bounds for the
+determinant that hold for whole intervals of $H$ and are needed in \cref{thm:uniform}.
+
+\subsection{Speed and accuracy}
+\Cref{fig:contour}b shows the exponential convergence: <<conv_nodes>> evaluations of the integrand suffice for an error below
+$10^{-6}$. \Cref{fig:contour}c compares the time per certified probability with certified spectral truncation, which keeps
+$16\,384$ cosines, bounds the remainder and integrates by adaptive ball quadrature (Section~S.5 of the Supplementary
+Material). At the $95$th percentile for $H=0.5$, $0.75$ and $0.95$ the contour formula takes <<clk_new_ms_list>>\,ms
+instead of <<clk_old_list>>\,s, and <<clk_tot_new_list>>\,s instead of <<clk_tot_old_list>>\,s when the set-up is included. Its enclosures have
+widths $<<clk_new_wlist>>$ instead of $<<clk_old_wlist>>$, and each lies inside the wider one. All times are for one
+thread on the same idle machine (Intel Core i7-10750H, Python 3.12, python-flint 0.9). Four further checks use separate code:
+the closed law at $H=\frac12$ \citep{AP97} is reproduced to $<<half_dev>>$, exact time-domain laws converge to the limit for eight values of $H$
+between $0.05$ and $0.9$, $<<fin_cells_tex>>$ archived finite-sample rates agree to $<<fin_dev>>$, and all $300$ brackets certified by truncation are confirmed.
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig2_contour.pdf}
+\caption{Contour formula at the 95th percentile: integrand (a), error of the midpoint rule and its proved bound (b), and time per certified probability (c). Light bars add the set-up.}\label{fig:contour}
+\end{widefigure}
+
+\section{Critical values}\label{sec:cv}
+
+\subsection{Certified tables}
+\Cref{tab:cv} gives critical values for the three statistics. The Supplementary Material and the archive contain
+the quantiles of $T_H$ at six levels for <<n_sn_H>> values of $H$ from $0.05$ to $0.999$, and <<n_fixed_tex>> values for the fixed-smoothing
+statistics. The relative half-width of the enclosure of $q_p(H)$ is at most $<<hw_hi>>$ for $H\ge\frac12$, $<<hw_mid>>$ for
+$0.25\le H<\frac12$ and $<<hw_05>>$ at $H=0.05$; every printed digit is correct. The $5\,\%$ value of $T_H$ grows by a factor
+<<ratio_q80>> between $H=\frac12$ and $0.8$, and by <<ratio_q99>> up to $H=0.99$. For antipersistent series it falls to $<<q95_10>>$ at
+$H=0.1$.
+
+\begin{widetable}
+\caption{Certified critical values: quantiles of $T_H$, and two-sided 5\% cutoffs of the periodogram (HI) and cosine (EWC) statistics.}\label{tab:cv}
+\small\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+ & \multicolumn{4}{c}{quantiles of $T_H$} & \multicolumn{3}{c}{HI, $m$} & \multicolumn{3}{c}{EWC, $B$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+$H$ & $0.90$ & $0.95$ & $0.975$ & $0.99$ & $1$ & $4$ & $16$ & $4$ & $8$ & $32$\\\midrule
+<<tab_cv>>
+\bottomrule\end{tabular}
+\end{widetable}
+
+\begin{widefigure}
+\includegraphics[width=\textwidth]{fig3_critical.pdf}
+\caption{Effect of memory on 5\% cutoffs, on the signed scale (a); limit size when the short-memory cutoff is kept (b); size error of the formulas in \cref{tab:surface} at three levels, and its bound (c).}\label{fig:headline}
+\end{widefigure}
+
+\paragraph{The price of a short-memory value} \Cref{fig:headline}b shows the limit size of nominal $5\,\%$ tests that keep
+the cutoff for $H=\frac12$. At $H=0.7$ the size is <<sz_SN_70>>\,\% for the self-normalised test and <<sz_HI16_70>>\,\% for the
+periodogram test with $m=16$; at $H=0.9$ it is <<sz_SN_90>> and <<sz_HI16_90>>\,\%. Statistics with more components
+are hurt more, because their variance estimators average frequencies further from the origin. For antipersistent
+series the error has the opposite sign: at $H=0.3$ the sizes are <<sz_SN_30>> and <<sz_HI16_30>>\,\%, and the tests lose power.
+
+\subsection{A formula certified at every real \texorpdfstring{$H$}{H}}
+A table leaves the user to interpolate. As $H\uparrow1$ the bridge collapses at rate $1-H$, and quantiles have a finite limit
+after rescaling.
+
+\begin{proposition}[Growth as $H\uparrow1$]\label[proposition]{prop:edge}
+Let $\phi(x)=x^2\log x$, $\phi(0)=0$, and
+$k_1(r,s)=\phi(|r-s|)-\phi(r)-\phi(s)+s\{\phi(r)-\phi(1-r)\}+r\{\phi(s)-\phi(1-s)\}$. Then
+$(1-H)T_H\Rightarrow Z^2/\int_0^1\mathcal G(r)^2\dd r$, where $\mathcal G$ is a centred Gaussian process with covariance
+$k_1$, independent of $Z$, and $(1-H)q_p(H)$ converges to the $p$-quantile of the limit for $0<p<1$. The same holds for
+$\tau_{H,m}^2$ and $t_{H,B}^2$ with the corresponding quadratic forms in $\mathcal G$.
+\end{proposition}
+
+This suggests the form
+\begin{equation}\label{eq:surface}
+c_p(H)=\frac1{1-H}\exp\Big(\sum_{m=0}^8a_{p,m}\cos m\theta\Big),\onetwo{\qquad}{\ \,}\cos\theta=4H-3,
+\end{equation}
+for $\frac12\le H<1$. The exponent is a Chebyshev series on $[\frac12,1]$, a polynomial of degree eight in $H$.
+
+\begin{theorem}[Uniform certificate; computer-assisted]\label{thm:uniform}
+Let $a_{p,m}$ be the decimal numbers in \cref{tab:surface}. For each of the six levels and every real
+$H\in[\frac12,1-10^{-6}]$, $|P(T_H>c_p(H))-(1-p)|\le\varepsilon_p$, with $\varepsilon_p\le<<surf_bound>>$ given in the last row of the table.
+\end{theorem}
+
+\begin{widetable}
+\caption{Coefficients of the critical-value formula \eqref{eq:surface} and proved bound of the size error for every real $H\in[\frac12,1-10^{-6}]$.}\label{tab:surface}
+\footnotesize\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$p$ & <<surf_head>>\\\midrule
+<<tab_surface>>
+\bottomrule\end{tabular}
+\end{widetable}
+
+The proof replaces the size by a finite analytic function of $H$, bounds that function on a complex ellipse around
+$[\frac12,1]$ by ball arithmetic and the argument principle, and concludes from its values at $36$ Chebyshev nodes; the
+remaining difference is bounded on <<surf_intervals>> real intervals (\cref{app:uniform}). The bound is conservative. At <<surf_nH>> further values of $H$ the
+certified size error is at most $<<surf_actual>>$ (\cref{fig:headline}c). This is far below any statistical error,
+and the formula needs one line of code. For one-sided tests at level $\alpha$ with the signed statistic,
+use $\sqrt{c_{1-2\alpha}(H)}$.
+
+\subsection{A rule of thumb for the fixed-smoothing tests}
+Let $\rho(H)$ be the ratio of the mean of the squared self-normaliser at $H$ to its mean at $H=\frac12$, a finite sum of entries from
+\cref{prop:coords}: $\rho=B^{-1}\sum_{j\le B}G_{jj}$ for EWC. The rule ``reject when $|t_{n,B}|>t_{B,1-\alpha/2}/\sqrt{\rho(H)}$'',
+and its analogue with $2m$ degrees of freedom for the periodogram statistic, has a limit size within
+<<resc_90>> percentage points of $5\,\%$ for every $m\le16$, every tabulated $B\le32$ and $H=0.50,0.51,\dots,0.90$, and within
+<<resc_99>> points up to $H=0.99$. Memory corrections of the variance estimator were proposed by \citet{Rob05} and \citet{ADG09};
+this rule corrects the cutoff instead. It does not work for $T_n$, whose size under the analogous rule is <<resc_sn>>\,\% at
+$H=0.8$, because $Z$ and the denominator are too dependent. There \eqref{eq:surface} is the simple solution.
